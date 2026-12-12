@@ -1,0 +1,71 @@
+{
+ "carafe_m": {
+  "inner_diameter": 0.11,
+  "wall": 0.003,
+  "bottom": 0.005,
+  "inner_height": 0.215,
+  "lid_diameter": 0.122,
+  "lid_thickness": 0.01,
+  "inlet_diameter": 0.024,
+  "recess_diameter": 0.034,
+  "recess_depth": 0.004,
+  "nozzle_diameter": 0.008,
+  "flow_rate_L_per_min": 0.3090909090909091,
+  "max_volume_L": 1.7
+ },
+ "machine_m": {
+  "W": 0.277,
+  "D": 0.363,
+  "H": 0.391,
+  "feet": 0.015,
+  "base": 0.015,
+  "top": 0.015,
+  "panel": 0.003,
+  "recess_x0": 0.084,
+  "recess_depth": 0.15,
+  "recess_top": 0.285,
+  "window_y": [
+   0.06,
+   0.34
+  ],
+  "window_z": [
+   0.195,
+   0.265
+  ],
+  "tray_top": 0.042,
+  "tray_front": -0.04,
+  "tank_x": [
+   0.2,
+   0.274
+  ],
+  "tank_z": [
+   0.032,
+   0.372
+  ],
+  "filter_x": 0.042,
+  "filter_y": [
+   0.06,
+   0.14,
+   0.22,
+   0.3
+  ],
+  "filter_d": 0.055,
+  "filter_h": 0.27
+ },
+ "carafe_axis_xy_m": [
+  0.17,
+  0.074
+ ],
+ "derived": {
+  "inner_area_m2": 0.009503317777109124,
+  "flow_rate_m3_s": 5.151515151515151e-06,
+  "inlet_speed_m_s": 0.10248613759705381,
+  "max_line_height_m": 0.17888489471485755,
+  "fill_time_to_max_s": 330.0,
+  "level_rise_mm_s": 0.5420754385298714,
+  "nozzle_to_floor_m": 0.23099999999999998,
+  "jet_speed_at_floor_m_s": 2.1313665589005475,
+  "total_inner_volume_L": 2.043213322078462,
+  "lid_to_nozzle_gap_m": 0.00599999999999995
+ }
+}

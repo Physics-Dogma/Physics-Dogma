@@ -1,0 +1,79 @@
+# Parallel-jaw grasp with the Fin Ray finger (copy of grasp.yaml; only the finger differs).
+# Parallel-jaw grasp: the jaws close, a force controller squeezes to control.force_target on the
+# feedback force (feedback:), then the object is lifted (fixed jaws, or carried by the arm of arm:).
+
+fem:
+  # Fin Ray finger (configs/fem_finray.yaml): 3 mm walls, 6 × 2.5 mm ribs, open gap.
+  geometry: {type: finray, length: 0.100, width: 0.030, height: 0.010, tip_width: 0.008,
+             front_wall: 0.003, back_wall: 0.003, rib_thickness: 0.0025, n_ribs: 6,
+             base_thickness: 0.004, tip_cap: 0.003}
+  mesh: {element_size: 0.0015, n_wall: 2, n_cavity: 6, nz: 3}   # all H20, 24 069 DOF
+  material: {youngs_modulus: 5.0e7, poisson_ratio: 0.40, density: 1200.0}
+  boundary_conditions: {fixed_surface: root, tolerance: 1.0e-9}
+  gravity: {enabled: true, vector: [0.0, 0.0, -9.80665]}
+
+contact:
+  # Inner-face contact, fractions of (L, W, H). y is overwritten to the inner face.
+  position_rel: [0.85, 1.0, 0.50]
+
+object:
+  size: [0.028, 0.024, 0.010]   # (x, y, z) [m]; y = grasped width
+  mass: 0.12                    # [kg]  -> weight ≈ 1.18 N
+  friction: 0.45                # Coulomb μ (need 2 μ λ ≥ mg to lift)
+  stiffness: null               # [N/m] λ / width compression; null = rigid (finger k ≈ 1550 N/m)
+  color: [0.85, 0.45, 0.18]
+
+gripper:
+  opening_start: 0.032          # inner-face gap [m], starts clear of the object
+  opening_min: 0.016
+  close_speed: 0.012            # [m/s] approach before contact
+  unlock_squeeze_speed: 0.0008  # [m/s] creep to preload while contact unlocked
+  lift_height: 0.035            # [m]
+  lift_speed: 0.010             # [m/s] slow vertical lift (~3.5 s for 35 mm)
+
+control:
+  force_target: 2.2             # [N] per finger (hold threshold ≈ 1.18 / (2*0.45) ≈ 1.31 N)
+  force_tol: 0.40               # [N] settle band (wider for noisy unknown-contact λ̂)
+  kp: 0.004                     # opening increment per Newton of error
+  ki: 0.001
+  settle_s: 0.30
+  dt: 0.01
+  preload_force: 1.5            # [N] SNR enough to localize; then hold to average q
+  post_contact_hold_s: 0.90     # pause at preload so Kalman / contact lock can settle
+
+# Force the jaw controller runs on (src/grasp/feedback.py): gt (true contact force) | inverse
+# (FEM field at the known contact) | package.module:factory (any object with the same interface).
+feedback: gt
+
+# Scene cameras (src/grasp/cameras.py): one fixed in the world, optionally one on the gripper.
+cameras:
+  fixed:                         # looks at the left finger during the grasp
+    position: [0.26, -0.2, 0.15]
+    target: [0.28, -0.01, 0.02]
+    up: [0.0, 0.0, 1.0]
+    fov_y_deg: 42.0
+    image_width: 480
+    image_height: 360
+    near: 0.06
+    far: 0.6
+
+# 7-DoF serial stick arm (damped-LS IK). Fixed-jaw scripts ignore this block.
+arm:
+  d_base: 0.14
+  L_upper: 0.24
+  L_fore: 0.20
+  L_flange: 0.07
+  object_xy: [0.32, 0.00]
+  table_z: 0.0
+  pregrasp_offset: [-0.07, 0.00, 0.04]   # in EE frame, before final approach
+  ik_damping: 0.002
+  ik_max_dq: 0.03               # rad per step; lift follows Cartesian lift_speed
+  ik_tol: 0.0025
+
+# output_dir: results/studies/grasp
+seed: 0
+
+# Plots / viewer inset only, does not change the force controller.
+display:
+  force_beautify: true
+  force_ema: 0.18          # causal EMA on the estimate curve

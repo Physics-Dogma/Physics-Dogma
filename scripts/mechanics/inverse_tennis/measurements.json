@@ -1,0 +1,15 @@
+{
+  "plate": {
+    "source": "R. J. Dignall, Modelling the impact of tennis balls on court surfaces, 2004, Fig. 6.5(a), printed p. 99. Three new pressurized balls, 200 mm/min; center of the loading traces read from the graph. Approximate force reading uncertainty 5 N.",
+    "url": "https://etheses.whiterose.ac.uk/id/eprint/14607/1/576971.pdf",
+    "closure_mm": [4, 6, 8], "load_N": [34, 60, 88], "fit_closure_mm": 6
+  },
+  "impact": {
+    "source": "R. Cross, Dynamic properties of tennis balls, Sports Engineering 2 (1999) 23-33, Fig. 2 lower left, force versus time (not force versus displacement); same Wilson ball, Fig. 10 filled markers, speed ratio measured by light-beam and plate timing near 13.5 m/s. Not Dignall's specimen. Velocity accuracy about 2 percent.",
+    "url": "https://doi.org/10.1046/j.1460-2687.1999.00019.x",
+    "incident_m_s": 13.5, "observed_speed_ratio": 0.665,
+    "pixel_calibration": "Fig. 2 PDF p. 4 rendered with pdftoppm -scale-to 1220; crop (163,419,420,598) enlarged 3x. Time 0 to 5 ms = x 13 to 758; force 0 to 1000 N = y 522 to 22. Source ratio is only a measured speed observation, never a collision rule.",
+    "x_px": [13,23,30,39,44,55,70,88,111,134,155,176,199,224,251,277,302,326,350,375,398,422,447,472,499,528,553,581,606,624],
+    "y_px": [522,512,469,408,404,418,399,376,353,336,323,308,284,261,246,239,248,263,287,316,343,371,398,423,444,463,480,494,509,522]
+  }
+}

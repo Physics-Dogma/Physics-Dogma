@@ -1,0 +1,39 @@
+{
+ "C_T": 0.005924842290725029,
+ "S": 0.15013273036428057,
+ "Yv": -0.7389984047663336,
+ "Yr": 0.04873682216334407,
+ "Nv": -0.26431445822119426,
+ "Nr": -0.061212645393752235,
+ "t_P": 0.036995529868517917,
+ "eps_wP": 0.48,
+ "kappa": 0.47500000000000003,
+ "gamma_R": 0.8571729320306138,
+ "Yvvv": 3.8735013338250774,
+ "Nvvv": 2.6108153819688362,
+ "Nrrr": -0.18685807612606675,
+ "a_H": -0.30406691596748003,
+ "x_H": -0.5252726180582231,
+ "l_R": -0.5417734538826172,
+ "B44": 0.0,
+ "B44q": 0.0,
+ "ikeda_omega": 10.121780445111277,
+ "B_F0": 0.0002574370416625503,
+ "B_L1": 0.005512743456464025,
+ "B_Eq": 0.002285585028070058,
+ "sources": {
+  "B_F0, B_L1, B_Eq (viscous roll)": "Ikeda's components (ikeda_roll.py) at the free-roll frequency 10.12 rad/s of the converged panel model (Capytaine 100 x 20 cosine mesh with lid): friction 2.57e-04 N m s, hull lift 5.51e-03 N m s per m/s, eddy (equivalent quadratic) 2.29e-03 N m s^2; zeta at 5 deg, zero speed: F 0.0019, E 0.0124; at 0.6 m/s: F 0.0023, E 0.0039, L 0.0240",
+  "C_T": "LBM towed at 0.6 m/s, dx 0.0125 (captive.py tow --beta 0): C_T = 0.00592 (constant with speed assumed)",
+  "Y'_v, N'_v": "LBM oblique towing at +-5 and +-10 deg (antisymmetric part, the 0 deg offset of the lattice removed): Y' [0.0618, 0.108], N' [0.0213, 0.0322] at v' [-0.0872, -0.1736]; Y'_v -0.739, Y'_vvv 3.874, N'_v -0.264, N'_vvv 2.611",
+  "Y'_r, N'_r, N'_rrr": "LBM pure yaw at r' amplitudes [0.156, 0.312]: equivalent N'_r [-0.0646, -0.0749] -> N'_r -0.0612, N'_rrr -0.1869; Y'_r 0.0487 (smallest amplitude)",
+  "eps (1 - w_P), kappa": "LBM self-propelled run (sail/log.npz), straight segments, rms error 0.043 m/s",
+  "t_P": "LBM towed at 0.6 m/s with the actuator disk at T = [0.15, 0.3] N: hull resistance up by [0.0068, 0.0105] N (least squares through the origin); nominal wake at the disk 1 - w = 0.432",
+  "a_H, x_H": "LBM towed at 0.6 m/s, T = 0.15 N, rudder at [10.0, 20.0, 30.0] deg: hull side force [0.0131, 0.0325, 0.0327] N and yaw moment [-0.0104, -0.014, -0.0181] N m against F_N cos(delta) [0.0501, 0.0911, 0.117] N (least squares): a_H = -0.304, x_H = -0.525 m",
+  "gamma_R": "LBM oblique towing beta = 10 deg with the propeller (0.15 N) and the rudder at 0: rudder inflow angle 10.93 deg at U_R 0.455 m/s (straight run -0.23 deg removed), v = -0.104 m/s",
+  "l_R": "LBM pure yaw with the propeller and the rudder at 0: d(tan beta_R u_R / U)/d r' = 0.464"
+ },
+ "unidentified": [
+  "X'_vv, X'_vr, X'_rr, Y'_vvr, Y'_vrr, Y'_rrr, N'_vvr, N'_vrr (nonlinear hull terms needing combined drift and yaw runs; 0 used)",
+  "mean wave drift forces in sway and yaw (oblique and beam seas; not in the model)"
+ ]
+}

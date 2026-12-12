@@ -1,0 +1,106 @@
+# Fin Ray copy of grasp_panda.yaml: only the fem block and the colour range differ.
+# Panda variant of configs/grasp.yaml: the same FEM fingers and mechanics,
+# mounted on the Franka Emika Panda (Menagerie robot description and meshes) and rendered with our own renderer.
+# Only the arm, the scene layout and the fixed camera pose differ (camera moved with the grasp,
+# same pose relative to the finger).
+#
+# Parallel-jaw grasp: the jaws close, a force controller squeezes to control.force_target on the
+# feedback force (feedback:), then the object is lifted (fixed jaws, or carried by the arm of arm:).
+
+fem:
+  # Fin Ray finger (configs/fem_finray.yaml): 3 mm walls, 6 × 2.5 mm ribs, open gap.
+  geometry: {type: finray, length: 0.100, width: 0.030, height: 0.010, tip_width: 0.008,
+             front_wall: 0.003, back_wall: 0.003, rib_thickness: 0.0025, n_ribs: 6,
+             base_thickness: 0.004, tip_cap: 0.003}
+  mesh: {element_size: 0.0015, n_wall: 2, n_cavity: 6, nz: 3}   # all H20, 24 069 DOF
+  material: {youngs_modulus: 5.0e7, poisson_ratio: 0.40, density: 1200.0}
+  boundary_conditions: {fixed_surface: root, tolerance: 1.0e-9}
+  gravity: {enabled: true, vector: [0.0, 0.0, -9.80665]}
+
+contact:
+  # Inner-face contact, fractions of (L, W, H). y is overwritten to the inner face.
+  position_rel: [0.85, 1.0, 0.50]
+
+object:
+  size: [0.028, 0.024, 0.010]   # (x, y, z) [m]; y = grasped width
+  mass: 0.12                    # [kg]  -> weight ≈ 1.18 N
+  friction: 0.45                # Coulomb μ (need 2 μ λ ≥ mg to lift)
+  stiffness: null               # [N/m] λ / width compression; null = rigid (finger k ≈ 1550 N/m)
+  color: [0.85, 0.45, 0.18]
+
+gripper:
+  opening_start: 0.032          # inner-face gap [m], starts clear of the object
+  opening_min: 0.016
+  close_speed: 0.012            # [m/s] approach before contact
+  unlock_squeeze_speed: 0.0008  # [m/s] creep to preload while contact unlocked
+  lift_height: 0.035            # [m]
+  lift_speed: 0.010             # [m/s] slow vertical lift (~3.5 s for 35 mm)
+
+control:
+  force_target: 2.2             # [N] per finger (hold threshold ≈ 1.18 / (2*0.45) ≈ 1.31 N)
+  force_tol: 0.40               # [N] settle band (wider for noisy unknown-contact λ̂)
+  kp: 0.004                     # opening increment per Newton of error
+  ki: 0.001
+  settle_s: 0.30
+  dt: 0.01
+  preload_force: 1.5            # [N] SNR enough to localize; then hold to average q
+  post_contact_hold_s: 0.90     # pause at preload so Kalman / contact lock can settle
+
+# Force the jaw controller runs on (src/grasp/feedback.py): gt (true contact force) | inverse
+# (FEM field at the known contact) | package.module:factory (any object with the same interface).
+feedback: gt
+
+# Scene cameras (src/grasp/cameras.py): one fixed in the world, optionally one on the gripper.
+cameras:
+  fixed:                         # looks at the left finger during the grasp
+    position: [0.65, -0.06, 0.21]
+    target: [0.46, -0.04, 0.08]
+    up: [0.0, 0.0, 1.0]
+    fov_y_deg: 42.0
+    image_width: 480
+    image_height: 360
+    near: 0.06
+    far: 0.6
+  gripper:                       # camera fixed to the gripper; pose in the end-effector (flange) frame
+    position: [0.05, -0.05, 0.12]
+    target: [0.05, -0.027, 0.0]
+    up: [0.0, 0.0, 1.0]
+    fov_y_deg: 55.0
+    image_width: 480
+    image_height: 360
+    near: 0.02
+    far: 0.60
+
+# Franka Emika Panda (robot description and meshes in third_party/mujoco_menagerie). The object sits on a pedestal so the hand clears
+# the table; the grasp is yawed 90° about z (fingers along +y), which keeps the finger frame's z up, so
+# gravity in the finger frame – and with it the FEM and the self-weight – is the same as grasp.yaml.
+arm:
+  model: panda
+  object_xy: [0.45, 0.00]
+  table_z: 0.06                 # pedestal top [m] (table top at z = 0)
+  grasp_yaw_deg: 90.0
+  pregrasp_offset: [-0.07, 0.00, 0.04]   # in EE frame, before final approach
+  ik_damping: 0.002
+  ik_max_dq: 0.03               # rad per step; lift follows Cartesian lift_speed
+  ik_tol: 0.0025
+  idle_s: 1.0                   # arm still, nothing measured, before it starts moving (videos)
+  approach_s: 2.5               # free-space move to the grasp pose, slowed from ≈ 0.1 s (same path and final pose)
+  duration_s: 15.0              # total simulated time of a run_panda_grasp.py run (idle + approach + squeeze / lift / hold)
+
+# Scene around the Panda (src/rendering/scene_renderer.py); pedestal position/height follow arm.
+scene:
+  table_center: [0.30, 0.0, -0.02]
+  table_size: [1.0, 0.8, 0.04]
+  pedestal_size: [0.016, 0.016]
+  finger_color: [0.80, 0.80, 0.82]
+  object_color: [0.85, 0.45, 0.18]
+  colormap: white_red          # |u| colour map: white = no deformation → red = large
+  colormap_max_mm: 3.0         # Fin Ray deflects more than the bar
+
+# output_dir: results/studies/grasp
+seed: 0
+
+# Plots / viewer inset only, does not change the force controller.
+display:
+  force_beautify: true
+  force_ema: 0.18          # causal EMA on the estimate curve

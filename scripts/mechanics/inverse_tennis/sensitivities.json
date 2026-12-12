@@ -1,0 +1,27 @@
+{
+  "reference_E_Pa": 13000000.0,
+  "reference_density_kg_m3": 1000.0,
+  "definition": "Forward sensitivities of log observable to log shell modulus and log shell density at the reference parameters.",
+  "columns": [
+    "modulus",
+    "density"
+  ],
+  "rows": {
+    "plate_load": [
+      1.01242,
+      -0.01521
+    ],
+    "impact_velocity_change": [
+      0.0,
+      -0.99533
+    ],
+    "free_fall_acceleration": [
+      0.0,
+      0.0
+    ],
+    "unloaded_diameter": [
+      0.0,
+      0.0
+    ]
+  }
+}

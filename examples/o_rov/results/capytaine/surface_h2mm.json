@@ -1,0 +1,29 @@
+{
+ "h": 0.002,
+ "shape": [
+  238,
+  299,
+  138
+ ],
+ "solid_volume_L": 14.78896713256836,
+ "fine_volume_L": 14.862167000000001,
+ "surface_volume_L": 14.711741370029221,
+ "per_group_L": {
+  "frame": 2.796656,
+  "electronics_tube": 3.6868240000000005,
+  "battery_tube": 1.631232,
+  "buoyancy_foam": 5.102472000000001,
+  "lights": 0.189688,
+  "thruster_FL": 0.19225600000000004,
+  "thruster_FR": 0.2058,
+  "thruster_BL": 0.192296,
+  "thruster_BR": 0.19216800000000003,
+  "thruster_TFL": 0.18888000000000002,
+  "thruster_TFR": 0.18956000000000003,
+  "thruster_TBL": 0.189008,
+  "thruster_TBR": 0.189504
+ },
+ "triangles": 829448,
+ "half_triangles": 414724,
+ "port_starboard_mismatch": 0.015773756429553032
+}

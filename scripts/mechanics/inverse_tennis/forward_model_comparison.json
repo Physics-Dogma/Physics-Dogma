@@ -1,0 +1,59 @@
+{
+  "impact_basis": "tennis_ball_pod_b62ab4e88807.npz",
+  "compression_training_E_Pa_max_closure_m": [
+    [
+      13000000.0,
+      0.0072
+    ],
+    [
+      20000000.0,
+      0.0092
+    ]
+  ],
+  "fit_closure_mm": 6.0,
+  "static_fit_density_kg_m3": 1000.0,
+  "models": {
+    "full": {
+      "dofs": 27783,
+      "E_Pa": 15546757.200980345,
+      "rho_kg_m3": 1347.509799117758,
+      "load_at_full_fit_E_N": 60.00000000001995,
+      "dload_dlogE_at_full_fit_E_N": 60.61926359804075,
+      "central_difference_N": 60.619263552332825,
+      "full_model_load_at_fitted_E_N": 60.00000000001995,
+      "loads_4_6_8_mm_at_final_density_N": [
+        34.32818494168974,
+        59.73543722222333,
+        92.49897674315251
+      ]
+    },
+    "impact_POD": {
+      "dofs": 46,
+      "E_Pa": 10312444.806325415,
+      "rho_kg_m3": 1347.509799117758,
+      "load_at_full_fit_E_N": 90.84581096168127,
+      "dload_dlogE_at_full_fit_E_N": 91.61644992012299,
+      "central_difference_N": 91.61645069447388,
+      "full_model_load_at_fitted_E_N": 39.589578768336935,
+      "loads_4_6_8_mm_at_final_density_N": [
+        34.829450238130285,
+        59.68395613093771,
+        89.74207787318583
+      ]
+    },
+    "compression_POD": {
+      "dofs": 23,
+      "E_Pa": 15545498.754953936,
+      "rho_kg_m3": 1347.509799117758,
+      "load_at_full_fit_E_N": 60.00490702802985,
+      "dload_dlogE_at_full_fit_E_N": 60.62109167865959,
+      "central_difference_N": 60.621090909620534,
+      "full_model_load_at_fitted_E_N": 59.995093119877204,
+      "loads_4_6_8_mm_at_final_density_N": [
+        34.330667231329514,
+        59.736454998142364,
+        92.50211288137392
+      ]
+    }
+  }
+}

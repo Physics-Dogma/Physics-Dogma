@@ -1,0 +1,39 @@
+{
+  "duration_s": 1.0,
+  "full_jaw_gap_mm": [
+    72.0,
+    16.0
+  ],
+  "dt_s": 0.001,
+  "num_steps": 1000,
+  "integrator": "BDF2 with backward Euler startup",
+  "trajectory": "quintic smoothstep, zero endpoint velocity and acceleration",
+  "damping": "none",
+  "density_kg_m3": 1200.0,
+  "gravity": "none, as in the static comparison",
+  "coordinates": 26,
+  "cubature_points": 400,
+  "cylinder_center_mm": 71,
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "cpu_affinity": [
+    2
+  ],
+  "wall_seconds": [
+    0.42438363599649165,
+    0.4245730380062014,
+    0.4249724330002209,
+    0.4245844420074718,
+    0.42465361500217114
+  ],
+  "median_wall_seconds": 0.4245844420074718,
+  "rtf": 2.355244095313323,
+  "peak_force_per_finger_N": 13.482556993336564,
+  "final_force_per_finger_N": 13.482555472805585,
+  "refinement": {
+    "dt_s": 0.0005,
+    "peak_force_per_finger_N": 13.48255718847026,
+    "final_force_per_finger_N": 13.482555496737444,
+    "max_force_difference_N": 0.24041923683417193,
+    "max_nodal_difference_mm": 0.02045675537492179
+  }
+}

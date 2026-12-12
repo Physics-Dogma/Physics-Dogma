@@ -1,0 +1,41 @@
+{
+  "wall_s": {
+    "old": [
+      1.9535149120056303,
+      1.9579619290016126,
+      1.9544348040071782,
+      1.9691126310062828,
+      1.9584822549950331
+    ],
+    "new": [
+      0.42897040500247385,
+      0.4281619990069885,
+      0.42897375200118404,
+      0.4276485590089578,
+      0.4290096490003634
+    ]
+  },
+  "dt_1ms": {
+    "max_force_N": 6.235012506294879e-12,
+    "max_node_mm": 2.5038506652430038e-14,
+    "final_force_N": 13.482555472805585
+  },
+  "dt_half_ms": {
+    "max_force_N": 7.620570841027074e-12,
+    "max_node_mm": 8.878429706848786e-14,
+    "final_force_N": 13.482555496737444
+  },
+  "duration_s": 1.0,
+  "dt_s": 0.001,
+  "cubature_points": 400,
+  "coordinates": 26,
+  "cpu": "AMD Ryzen 7 9700X",
+  "cpu_affinity": [
+    2
+  ],
+  "blas_threads": 1,
+  "measurement": "Five warmed before/after runs per version, alternating order; full nodal reconstruction included.",
+  "median_wall_s": 0.42897040500247385,
+  "rtf": 2.331163148642464,
+  "speedup": 4.564328695333472
+}

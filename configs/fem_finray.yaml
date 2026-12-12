@@ -1,0 +1,40 @@
+# Fin Ray compliant finger (SI units). Same frame and material as configs/fem.yaml:
+#   x : length, root x = 0 clamped (base plate).
+#   y : grasp direction, front (inner grasp) face is the plane y = width.
+#   z : thickness, +z up.
+# Front and back walls joined by ribs parallel to the base; the gap between them is open.
+# The reduced (condensed) model keeps only the exterior nodes (front, back, tip faces);
+# rib / base-plate / wall-interior nodes are condensed out (src/fem/condensation.py).
+
+# Wall / rib thickness chosen for stiffness (2026-10-22): largest inner-face contact
+# compliance over x/L = 0.2–0.95 is 1.33 mm/N, so the 3 N maximum load of the material
+# sweep moves the contact ≤ 4 mm = 4 % of L (the small-deformation bound of configs/fem.yaml).
+# 2 mm walls / 1.5 mm ribs gave 2.91 mm/N. Solid bar: 0.89 mm/N.
+geometry:
+  type: finray
+  length: 0.100          # L [m]
+  width: 0.030           # base width W [m]; front face at y = W
+  height: 0.010          # thickness H [m]
+  tip_width: 0.008       # outer width at the tip [m] (walls + 2 mm gap)
+  front_wall: 0.003      # [m] measured along y
+  back_wall: 0.003       # [m] measured along y (normal thickness ×cos 12.4°)
+  rib_thickness: 0.0025  # [m] along x
+  n_ribs: 6
+  base_thickness: 0.004  # solid base plate at the root [m]
+  tip_cap: 0.003         # solid cap at the tip [m]
+
+mesh:
+  element_size: 0.0015   # column width along x [m]
+  n_wall: 2              # H20 rows across each wall
+  n_cavity: 6            # rows across the gap (ribs, base, tip cap)
+  nz: 3                  # layers through the thickness
+
+material:
+  name: "TPU-like compliant polymer"
+  youngs_modulus: 5.0e7
+  poisson_ratio: 0.40
+  density: 1200.0
+
+boundary_conditions:
+  fixed_surface: root
+  tolerance: 1.0e-9

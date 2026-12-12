@@ -1,0 +1,17 @@
+{
+ "rim_outer_d_mm": 95.0,
+ "bowl_max_d_mm": 105.0,
+ "bowl_max_z_mm": 113.0,
+ "lower_cylinder_outer_d_mm": 56.0,
+ "foot_d_mm": 70.0,
+ "height_mm": 140.0,
+ "bowl_from_z_mm": 56.0,
+ "foot_to_z_mm": 14.0,
+ "wall_mm": 2.75,
+ "inner_floor_z_mm": 8.0,
+ "beer_level_z_mm": 100.0,
+ "beer_volume_ml": 317.45640362071646,
+ "glass_volume_ml": 127.65507131471234,
+ "glass_mass_g_at_2.5": 319.13767828678084,
+ "source": "estimate from BeerPong.mp4 with the 40 mm ball as scale, see examples/c_beer_pong/README.md"
+}

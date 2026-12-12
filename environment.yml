@@ -1,0 +1,39 @@
+# Conda environment for the robot simulator (compliant FEM fingers, Panda arm, own renderer:
+# OpenGL shaders through moderngl by default, Taichi kernels as the fallback).
+#
+#   conda env create -f environment.yml
+#   conda activate compliant_finger
+#   pip install -e .
+#
+# moderngl, glcontext, glfw and Taichi are installed via pip. The OpenGL backend needs an
+# OpenGL 4.1 core context: EGL on Linux (headless, no display needed), CGL on macOS.
+# Taichi is installed via pip (no conda package). On macOS the GGUI viewer runs
+# on Vulkan (MoltenVK, bundled with the Taichi wheel). On Linux/Windows with an
+# NVIDIA GPU set `backend: cuda` in configs/viewer.yaml.
+name: compliant_finger
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - numba                   # compiled contact kernel (src/nonlinear/contact_kernels.py)
+  - matplotlib
+  - pyyaml
+  - pytest
+  - h5py
+  - ffmpeg                  # MP4 output (src/utils/video_io.py)
+  - cmake>=3.18             # build of the native modules (cpp/, scripts/build/build_native.py, scripts/build/build_fem_native.py)
+  - pip
+  - pip:
+      - moderngl>=5.10        # OpenGL backend of the scene renderer (default)
+      - glcontext>=3.0        # headless OpenGL contexts for moderngl
+      - glfw>=2.7             # live window of the OpenGL backend
+      - taichi>=1.7           # fallback renderer backend, FEM viewers
+      - pillow
+      - nanobind>=2           # Python bindings of the native C++ modules (build time)
+      - pymetis               # METIS partition and orderings of the substructured reduced basis
+      - trimesh>=4            # PX4 vehicle meshes (src/aero)
+      - pycollada>=0.8        # Collada meshes of the PX4 vehicles
+      - neuralfoil>=0.3       # propeller section polars (only to rebuild data/propellers/polars)
+      # - warp-lang>=1.8      # optional: GPU backend of the MPM / LBM engines on NVIDIA GPUs (pip install -e .[gpu])

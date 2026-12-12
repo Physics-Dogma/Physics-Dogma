@@ -1,0 +1,68 @@
+{
+ "horizontal_0.006": {
+  "dx": 0.006,
+  "psi": 0,
+  "theta": 0,
+  "CD_raw": 0.6923879180424387,
+  "CD_maskell": 0.6342653967708335,
+  "cells": 5577800,
+  "steps": 4200,
+  "converged": true,
+  "wall_s": 23.57028341293335
+ },
+ "horizontal_0.0045": {
+  "dx": 0.0045,
+  "psi": 0,
+  "theta": 0,
+  "CD_raw": 0.6674467492359991,
+  "CD_maskell": 0.6132723673732591,
+  "cells": 13158828,
+  "steps": 5600,
+  "converged": true,
+  "wall_s": 64.75578689575195
+ },
+ "horizontal_0.003": {
+  "dx": 0.003,
+  "psi": 0,
+  "theta": 0,
+  "CD_raw": 0.5973663974134691,
+  "CD_maskell": 0.553598130538371,
+  "cells": 44355600,
+  "steps": 8350,
+  "converged": true,
+  "wall_s": 316.55745935440063
+ },
+ "descent_0.006": {
+  "dx": 0.006,
+  "psi": 0,
+  "theta": -90,
+  "CD_raw": 1.398403600330293,
+  "CD_maskell": 1.1800090414718964,
+  "cells": 5577800,
+  "steps": 5750,
+  "converged": true,
+  "wall_s": 27.3348126411438
+ },
+ "descent_0.0045": {
+  "dx": 0.0045,
+  "psi": 0,
+  "theta": -90,
+  "CD_raw": 1.4572330071370692,
+  "CD_maskell": 1.2216246310498557,
+  "cells": 13158828,
+  "steps": 8050,
+  "converged": true,
+  "wall_s": 88.98925709724426
+ },
+ "descent_0.003": {
+  "dx": 0.003,
+  "psi": 0,
+  "theta": -90,
+  "CD_raw": 1.3639980384546624,
+  "CD_maskell": 1.155416341243404,
+  "cells": 44355600,
+  "steps": 11400,
+  "converged": true,
+  "wall_s": 421.52959871292114
+ }
+}

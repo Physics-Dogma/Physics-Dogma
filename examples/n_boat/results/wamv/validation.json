@@ -1,0 +1,401 @@
+{
+ "hydrostatics": {
+  "draft_checks": [
+   {
+    "mass": 154.0,
+    "draft_spec": 0.089,
+    "draft_rho1025": 0.08969412266244686,
+    "draft_rho1000": 0.09110768658760368
+   },
+   {
+    "mass": 374.0,
+    "draft_spec": 0.165,
+    "draft_rho1025": 0.16006230128731275,
+    "draft_rho1000": 0.16276418664808762
+   }
+  ],
+  "source": "RobotX 16' WAM-V specification 2022 (estimated drafts)"
+ },
+ "trials": {
+  "rom": {
+   "accel70_u_steady": 1.239386874590052,
+   "accel70_u_at_5s": 1.229932471330503,
+   "accel100_u_steady": 1.5534518303491534,
+   "accel100_u_at_5s": 1.5492648090850718,
+   "spin_r": 0.2181981785907399,
+   "spin_u": 0.6772978052968569,
+   "spin_T_port": -52.421489931624976,
+   "spin_T_stbd": 88.9980308775525,
+   "spin_rpm_port": -90.07318565864693,
+   "spin_rpm_stbd": 149.4406440028717,
+   "zigzag_r_peak": 0.12252022842212279
+  },
+  "rom_bollard": {
+   "accel70_u_steady": 1.2402847723811128,
+   "accel70_u_at_5s": 1.2368548277929488,
+   "accel100_u_steady": 1.5519717875196937,
+   "accel100_u_at_5s": 1.5509035488911327,
+   "spin_r": 0.234204400681333,
+   "spin_u": 0.7204752099384089,
+   "spin_T_port": -51.0,
+   "spin_T_stbd": 127.0,
+   "spin_rpm_port": 0.0,
+   "spin_rpm_stbd": 0.0,
+   "zigzag_r_peak": 0.15827863108475093
+  },
+  "rom_previous": {
+   "accel70_u_steady": 1.2402847723811128,
+   "accel70_u_at_5s": 1.2368548277929488,
+   "accel100_u_steady": 1.5519717875196937,
+   "accel100_u_at_5s": 1.5509035488911327,
+   "spin_r": 0.16163068145501402,
+   "spin_u": 0.749276542690159,
+   "spin_T_port": -51.0,
+   "spin_T_stbd": 127.0,
+   "spin_rpm_port": 0.0,
+   "spin_rpm_stbd": 0.0,
+   "zigzag_r_peak": 0.1027522945059513
+  },
+  "rom_legs_grid_sensitivity": {
+   "accel70_u_steady": 1.2393868745900858,
+   "accel70_u_at_5s": 1.229932471282785,
+   "accel100_u_steady": 1.5534518303492166,
+   "accel100_u_at_5s": 1.5492648089504917,
+   "spin_r": 0.2131403494664295,
+   "spin_u": 0.6802825574264545,
+   "spin_T_port": -52.516139572700745,
+   "spin_T_stbd": 89.0483246915371,
+   "spin_rpm_port": -90.01221596265896,
+   "spin_rpm_stbd": 149.336335682315,
+   "zigzag_r_peak": 0.11875295914637068
+  },
+  "rom_bare_hull": {
+   "accel70_u_steady": 1.2393868745898102,
+   "accel70_u_at_5s": 1.2299324716699298,
+   "accel100_u_steady": 1.5534518303485891,
+   "accel100_u_at_5s": 1.5492648100506357,
+   "spin_r": 0.34540621779748054,
+   "spin_u": 0.5727835874509236,
+   "spin_T_port": -50.15271409796579,
+   "spin_T_stbd": 88.40025557483878,
+   "spin_rpm_port": -89.93248653120352,
+   "spin_rpm_stbd": 150.67849845122396,
+   "zigzag_r_peak": 0.2000295133481928
+  },
+  "rom_bare_hull_bollard": {
+   "accel70_u_steady": 1.2402847723811128,
+   "accel70_u_at_5s": 1.2368548277929488,
+   "accel100_u_steady": 1.5519717875196937,
+   "accel100_u_at_5s": 1.5509035488911327,
+   "spin_r": 0.3623942334990813,
+   "spin_u": 0.6300424085728308,
+   "spin_T_port": -51.0,
+   "spin_T_stbd": 127.0,
+   "spin_rpm_port": 0.0,
+   "spin_rpm_stbd": 0.0,
+   "zigzag_r_peak": 0.24550729770556207
+  },
+  "vrx_1.0": {
+   "accel70_u_steady": 1.8000943876040136,
+   "accel70_u_at_5s": 1.7995955377291109,
+   "accel100_u_steady": 2.2589523482467593,
+   "accel100_u_at_5s": 2.2588542996188217,
+   "spin_r": 0.8797946012842298,
+   "spin_u": 0.20574119138528235,
+   "zigzag_r_peak": 0.6212403709259542
+  },
+  "trial": {
+   "accel70_u_steady": 1.12,
+   "accel100_u_steady": 1.54,
+   "accel100_u_at_5s": 1.45,
+   "accel70_u_at_5s": 1.05,
+   "spin_r": 0.37,
+   "spin_u": 0.18,
+   "spin_u_before": 1.47,
+   "zigzag_r_peak": 0.145,
+   "zigzag_half_period_s": 7.0
+  },
+  "leg_grid_factor": [
+   1.148580299096417,
+   1.0710656523138509
+  ],
+  "note_propulsion": "'rom', 'rom_legs_grid_sensitivity', 'rom_bare_hull': the propeller and motor model (src/marine/propeller.py) with the surge resistance re-derived from Sarda's data (wamv_propeller.py); 'rom_bollard', 'rom_previous', 'rom_bare_hull_bollard': the previous propulsion (bollard thrust at every speed with Sarda's lumped drag fit)",
+  "note": "trial values read from the figures of Sarda et al. (2016) (USV16 with two 120 N trolling-motor thrusters on azimuthing mounts at 0 deg); the reduced model and VRX carry the VRX engine mesh: 'rom' = the engine-leg model identified from the LBM captive runs with the legs; 'rom_previous' = the first version (textbook lifting-surface legs); 'rom_legs_grid_sensitivity' = the identified legs with C_1 and C_DC scaled by the 15 mm / 20 mm ratios of the legs' force in the oblique tow and in the spin; 'rom_bare_hull' = without the legs (the same hull in all: Clarke's derivatives, C_D 1.06 from the LBM spin)"
+ },
+ "thrust_check": {
+  "table2_total": {
+   "-100": -102,
+   "-90": -84,
+   "-80": -66,
+   "-70": -44,
+   "-60": -31,
+   "-50": -13,
+   "-40": -9,
+   "-30": -4,
+   "20": 29,
+   "30": 34,
+   "40": 78,
+   "50": 110,
+   "60": 144,
+   "70": 175,
+   "80": 203,
+   "90": 228,
+   "100": 254
+  },
+  "glf_total": {
+   "20": 9.033023402770958,
+   "30": 21.912104238573846,
+   "40": 45.58503663699318,
+   "50": 80.59924186388592,
+   "60": 122.35150872748692,
+   "70": 163.47272195710565,
+   "80": 198.2076429576081,
+   "90": 224.402750227167,
+   "100": 242.6658664942449,
+   "-50": -15.29469579983089,
+   "-100": -100.0
+  },
+  "rom_per_thruster": {
+   "20": 14.5,
+   "50": 55.0,
+   "70": 87.5,
+   "100": 127.0,
+   "-100": -51.0
+  }
+ },
+ "lbm_sway": {
+  "sway_v0.4_dx0.02": {
+   "lbm_Y": -53.28708791969439,
+   "lbm_Y_std": 51.45092000885114,
+   "v": 0.4,
+   "dx": 0.02,
+   "rom_Y_same_lattice": -53.192533255691785,
+   "CD_same_lattice": 0.9005311755014007,
+   "rel_diff_same_lattice": -0.0017744385684034247,
+   "rom_Y_model": -62.84153773494573,
+   "CD_model": 1.0638854813464051,
+   "rel_diff_model": 0.17930140655556648
+  }
+ },
+ "periods": {
+  "heave": {
+   "period_decay": 0.9662499999999843,
+   "period_estimate": 1.0643420714528748,
+   "first_peaks": [
+    -0.0018355377764100239,
+    0.0011097148670835722,
+    -0.0002820154695608669,
+    6.870162344294528e-05
+   ]
+  },
+  "roll": {
+   "period_decay": 0.6772727272727164,
+   "period_estimate": 0.4327349859593087,
+   "first_peaks": [
+    -0.001624801866004273,
+    0.00010442690273782505,
+    -0.0001826725333672262,
+    0.0007387551953325822
+   ]
+  },
+  "pitch": {
+   "period_decay": 0.9853333333333175,
+   "period_estimate": 1.099826875612891,
+   "first_peaks": [
+    -0.0033350324789361363,
+    0.001663479626381058,
+    -0.00012632633008737612,
+    0.0009073778465222064
+   ]
+  }
+ },
+ "lbm_legs": {
+  "cmt_u1_v-0.14_r0.15_dx0.02_legs": {
+   "dx": 0.02,
+   "u": 1.0,
+   "v": -0.14,
+   "r": 0.15,
+   "Y_lbm": 96.09580623683065,
+   "N_lbm": -153.65375418079233,
+   "Y_std": 32.119174166559304,
+   "N_std": 75.51347620390979,
+   "N_lbm_axial": -10.164398686388038,
+   "Y_identified": 73.48917014549896,
+   "N_identified": -155.60260114771785,
+   "N_identified_sarda": -31.032996289392905,
+   "Y_textbook": 194.78935207072215,
+   "N_textbook": -421.5542472489852,
+   "used_in_fit": true
+  },
+  "cmt_u1_v0.14_r0.15_dx0.02_legs": {
+   "dx": 0.02,
+   "u": 1.0,
+   "v": 0.14,
+   "r": 0.15,
+   "Y_lbm": -39.27324206544876,
+   "N_lbm": -116.29420620568145,
+   "Y_std": 32.94374129048273,
+   "N_std": 73.91066036378368,
+   "N_lbm_axial": -10.782867485297103,
+   "Y_identified": -2.9856768839969288,
+   "N_identified": -114.87222247360856,
+   "N_identified_sarda": -31.032996289392905,
+   "Y_textbook": 46.08982765158838,
+   "N_textbook": -222.8481988048669,
+   "used_in_fit": true
+  },
+  "cmt_u1_v0_r0.15_dx0.02_legs": {
+   "dx": 0.02,
+   "u": 1.0,
+   "v": 0.0,
+   "r": 0.15,
+   "Y_lbm": 29.23039736793953,
+   "N_lbm": -118.89292235089732,
+   "Y_std": 30.882306416533364,
+   "N_std": 71.53195997417927,
+   "N_lbm_axial": -9.741297937294968,
+   "Y_identified": 33.518100013191614,
+   "N_identified": -124.35053011362076,
+   "N_identified_sarda": -31.032996289392905,
+   "Y_textbook": 118.6592337882251,
+   "N_textbook": -311.3599626554668,
+   "used_in_fit": true
+  },
+  "spin_r0.37_dx0.015_legs": {
+   "dx": 0.015,
+   "u": 0.0,
+   "v": 0.0,
+   "r": 0.37,
+   "Y_lbm": 83.0013630835615,
+   "N_lbm": -305.94670190840304,
+   "Y_std": 37.22675498720079,
+   "N_std": 85.78616447429472,
+   "N_lbm_axial": -13.325660224351402,
+   "Y_identified": 75.55628268699677,
+   "N_identified": -320.42442138523813,
+   "N_identified_sarda": -30.765560584898076,
+   "Y_textbook": 152.7385682900786,
+   "N_textbook": -485.2043519757403,
+   "used_in_fit": false
+  },
+  "spin_r0.37_dx0.025_legs": {
+   "dx": 0.025,
+   "u": 0.0,
+   "v": 0.0,
+   "r": 0.37,
+   "Y_lbm": 74.84342766104481,
+   "N_lbm": -276.39141513102936,
+   "Y_std": 55.54966521314588,
+   "N_std": 126.52582778038675,
+   "N_lbm_axial": -11.797336668044323,
+   "Y_identified": 75.55628268699677,
+   "N_identified": -320.42442138523813,
+   "N_identified_sarda": -30.765560584898076,
+   "Y_textbook": 152.7385682900786,
+   "N_textbook": -485.2043519757403,
+   "used_in_fit": false
+  },
+  "spin_r0.37_dx0.02_legs": {
+   "dx": 0.02,
+   "u": 0.0,
+   "v": 0.0,
+   "r": 0.37,
+   "Y_lbm": 77.94854689276654,
+   "N_lbm": -288.9398176119565,
+   "Y_std": 45.78658008166218,
+   "N_std": 105.66535432257366,
+   "N_lbm_axial": -12.893016358548216,
+   "Y_identified": 75.55628268699677,
+   "N_identified": -320.42442138523813,
+   "N_identified_sarda": -30.765560584898076,
+   "Y_textbook": 152.7385682900786,
+   "N_textbook": -485.2043519757403,
+   "used_in_fit": true
+  },
+  "spin_u0.18_v0_r0.37_dx0.02_legs": {
+   "dx": 0.02,
+   "u": 0.18,
+   "v": 0.0,
+   "r": 0.37,
+   "Y_lbm": 85.68099291395824,
+   "N_lbm": -305.4568485157719,
+   "Y_std": 46.394846926116074,
+   "N_std": 100.46930933919538,
+   "N_lbm_axial": -16.850504907919465,
+   "Y_identified": 80.70277558086276,
+   "N_identified": -322.81862738190955,
+   "N_identified_sarda": -33.17497222864918,
+   "Y_textbook": 157.8850611839446,
+   "N_textbook": -487.5985579724118,
+   "used_in_fit": true
+  },
+  "sway_v0.4_dx0.02_legs": {
+   "dx": 0.02,
+   "u": 0.0,
+   "v": 0.4,
+   "r": 0.0,
+   "Y_lbm": -71.01626712496437,
+   "N_lbm": 31.777055473590405,
+   "Y_std": 57.0198809854101,
+   "N_std": 36.93429024653955,
+   "N_lbm_axial": 0.02283832529917058,
+   "Y_identified": -76.89223605844974,
+   "N_identified": 32.86536861559347,
+   "N_identified_sarda": 0.0,
+   "Y_textbook": -77.27353773494575,
+   "N_textbook": 32.49294963124083,
+   "used_in_fit": true
+  },
+  "tow_u1_v0.14_r0_dx0.015_legs": {
+   "dx": 0.015,
+   "u": 1.0,
+   "v": 0.14,
+   "r": 0.0,
+   "Y_lbm": -84.15476228215307,
+   "N_lbm": -25.409624182609427,
+   "Y_std": 29.250449501266306,
+   "N_std": 84.69797754225281,
+   "N_lbm_axial": 2.693829396734693,
+   "Y_identified": -22.389674630493456,
+   "N_identified": 4.4435369087958865,
+   "N_identified_sarda": 0.0,
+   "Y_textbook": -58.64648276407573,
+   "N_textbook": 84.34019707827073,
+   "used_in_fit": false
+  },
+  "tow_u1_v0.14_r0_dx0.025_legs": {
+   "dx": 0.025,
+   "u": 1.0,
+   "v": 0.14,
+   "r": 0.0,
+   "Y_lbm": -50.59469319468633,
+   "N_lbm": -3.518315038486576,
+   "Y_std": 23.599323051102548,
+   "N_std": 64.77622809901844,
+   "N_lbm_axial": -4.575415916300617,
+   "Y_identified": -22.389674630493456,
+   "N_identified": 4.4435369087958865,
+   "N_identified_sarda": 0.0,
+   "Y_textbook": -58.64648276407573,
+   "N_textbook": 84.34019707827073,
+   "used_in_fit": false
+  },
+  "tow_u1_v0.14_r0_dx0.02_legs": {
+   "dx": 0.02,
+   "u": 1.0,
+   "v": 0.14,
+   "r": 0.0,
+   "Y_lbm": -56.17132085004188,
+   "N_lbm": 1.8927538603400853,
+   "Y_std": 43.021907430287655,
+   "N_std": 102.77032711724391,
+   "N_lbm_axial": -1.521804219904629,
+   "Y_identified": -22.389674630493456,
+   "N_identified": 4.4435369087958865,
+   "N_identified_sarda": 0.0,
+   "Y_textbook": -58.64648276407573,
+   "N_textbook": 84.34019707827073,
+   "used_in_fit": true
+  }
+ }
+}

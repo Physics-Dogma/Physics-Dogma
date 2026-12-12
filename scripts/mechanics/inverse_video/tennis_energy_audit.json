@@ -1,0 +1,114 @@
+{
+  "young_modulus_Pa": 19838244.855161555,
+  "robot_drop_1ms": {
+    "low_damping_uncapped": {
+      "beta_s": 5e-05,
+      "speed_cap": null,
+      "impacts": [
+        {
+          "incident_speed_m_s": 5.928039406110951,
+          "outgoing_speed_m_s": 5.316465878675572,
+          "vertical_com_kinetic_energy_in_J": 1.0138366371316634,
+          "vertical_com_kinetic_energy_out_J": 0.8154397523186588,
+          "effective_restitution": 0.8968337614616841,
+          "peak_rise_mm": 1438.8822014006994,
+          "peak_force_N": 279.84364523968185,
+          "contact_ms": 4.0000000000000036
+        },
+        {
+          "incident_speed_m_s": 5.0580316055655885,
+          "outgoing_speed_m_s": 4.788069500569333,
+          "vertical_com_kinetic_energy_in_J": 0.7380892754056767,
+          "vertical_com_kinetic_energy_out_J": 0.6614038352948433,
+          "effective_restitution": 0.9466270426821367,
+          "peak_rise_mm": 1166.7390789352366,
+          "peak_force_N": 239.1512544163078,
+          "contact_ms": 2.9999999999996696
+        }
+      ]
+    },
+    "historical_capped": {
+      "beta_s": 5e-05,
+      "speed_cap": 0.7,
+      "impacts": [
+        {
+          "incident_speed_m_s": 5.928039406110951,
+          "outgoing_speed_m_s": 4.149627584196292,
+          "vertical_com_kinetic_energy_in_J": 1.0138366371316634,
+          "vertical_com_kinetic_energy_out_J": 0.4967799521750315,
+          "effective_restitution": 0.699999999986273,
+          "peak_rise_mm": 876.3069857118544,
+          "peak_force_N": 279.84364523968185,
+          "contact_ms": 4.0000000000000036
+        },
+        {
+          "incident_speed_m_s": 4.1369916657236026,
+          "outgoing_speed_m_s": 2.8958941661811166,
+          "vertical_com_kinetic_energy_in_J": 0.49375909621938996,
+          "vertical_com_kinetic_energy_out_J": 0.24194195717667463,
+          "effective_restitution": 0.7000000000422033,
+          "peak_rise_mm": 424.3768771216715,
+          "peak_force_N": 199.37745707853014,
+          "contact_ms": 3.9999999999995595
+        }
+      ]
+    },
+    "current_default": {
+      "beta_s": 0.00022113103045193813,
+      "speed_cap": null,
+      "impacts": [
+        {
+          "incident_speed_m_s": 5.931134490358203,
+          "outgoing_speed_m_s": 4.211179519830096,
+          "vertical_com_kinetic_energy_in_J": 1.0148955804873756,
+          "vertical_com_kinetic_energy_out_J": 0.5116268505566212,
+          "effective_restitution": 0.7100124818744022,
+          "peak_rise_mm": 904.6454660205076,
+          "peak_force_N": 284.8475504917553,
+          "contact_ms": 4.0000000000000036
+        },
+        {
+          "incident_speed_m_s": 4.202926180161146,
+          "outgoing_speed_m_s": 3.1161413820478128,
+          "vertical_com_kinetic_energy_in_J": 0.5096233775292524,
+          "vertical_com_kinetic_energy_out_J": 0.2801432257074781,
+          "effective_restitution": 0.7414218685916428,
+          "peak_rise_mm": 494.41836211095693,
+          "peak_force_N": 183.5463448613221,
+          "contact_ms": 3.9999999999995595
+        }
+      ]
+    }
+  },
+  "isolated_impact_500us": [
+    {
+      "beta_s": 5e-05,
+      "rayleigh_work_ROM_J_at_125us": 0.176548374208177,
+      "full": {
+        "effective_restitution": 0.8964772168892515,
+        "contact_ms": 3.5,
+        "peak_force_N": 309.82753916481846
+      },
+      "ROM": {
+        "effective_restitution": 0.8964108179679929,
+        "contact_ms": 3.5,
+        "peak_force_N": 311.79003333524594
+      }
+    },
+    {
+      "beta_s": 0.00022113103045193813,
+      "rayleigh_work_ROM_J_at_125us": 0.4899851686077457,
+      "full": {
+        "effective_restitution": 0.7108224798419364,
+        "contact_ms": 3.5,
+        "peak_force_N": 282.26033187819036
+      },
+      "ROM": {
+        "effective_restitution": 0.7104829518080277,
+        "contact_ms": 3.5,
+        "peak_force_N": 280.59911385079266
+      }
+    }
+  ],
+  "isolated_incident_speed_m_s": 5.942726646918905
+}

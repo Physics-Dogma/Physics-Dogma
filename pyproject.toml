@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robotics-simulator"
+version = "0.0.1"
+description = "Robot simulator with one example per physics model (linear and nonlinear FEM with reduced-order models, MPM granular material, LBM water) and a Franka Panda: own kinematics and OpenGL / Taichi renderer, C++ physics steps."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy",
+    "scipy",
+    "numba",            # compiled contact kernel (src/nonlinear/contact_kernels.py; NumPy fallback without it)
+    "pymetis",          # METIS partition and orderings of the substructured reduced basis (src/grasp/substructure_rom.py)
+    "moderngl>=5.10",   # OpenGL backend of the scene renderer (default)
+    "glcontext>=3.0",   # headless OpenGL contexts (EGL / CGL / WGL) for moderngl
+    "glfw>=2.7",        # live window of the OpenGL backend
+    "taichi>=1.7",      # fallback renderer backend, FEM viewers
+    "pyyaml",
+    "matplotlib",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# build the native (C++) modules: python scripts/build/build_native.py (MPM, LBM) and scripts/build/build_fem_native.py (FEM step);
+# a C++20 compiler with OpenMP is needed; without the modules the Python implementation is used (MPM/LBM need them)
+native = ["nanobind>=2", "cmake>=3.18"]
+# GPU backend of the MPM and LBM engines on NVIDIA GPUs (src/mpm/warp_engine.py, src/lbm/warp_engine.py), chosen
+# automatically when a CUDA device is present (src/native/backends.py); Warp brings its own CUDA compiler, no toolkit needed.
+# The Taichi backend (Metal on Apple Silicon, Vulkan) uses the taichi dependency above.
+gpu = ["warp-lang>=1.8"]
+# flight physics of the PX4 vehicles (src/aero): Collada / STL meshes; NeuralFoil only to rebuild the propeller
+# section polars (data/propellers/polars are stored)
+aero = ["trimesh>=4", "pycollada>=0.8", "neuralfoil>=0.3"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]

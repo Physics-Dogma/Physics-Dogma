@@ -1,0 +1,230 @@
+{
+  "initial_state": "archived step 12000 restore",
+  "outer_cap": 1000,
+  "inner_cap": 180,
+  "threads": 1,
+  "position_tolerance_um": 0.2,
+  "contact_tolerance_N": 0.002,
+  "steps": [
+    {
+      "step": 12001,
+      "outer_iterations": 57,
+      "inner_iterations": 638,
+      "position_fixed_point_residual_um": 0.1954908098921027,
+      "contact_projected_residual_N": 0.0014573561603325891,
+      "finger_signed_forces_N": [
+        -30.00327215,
+        30.00062894
+      ]
+    },
+    {
+      "step": 12002,
+      "outer_iterations": 29,
+      "inner_iterations": 95,
+      "position_fixed_point_residual_um": 0.19648280768748144,
+      "contact_projected_residual_N": 0.001802897583915495,
+      "finger_signed_forces_N": [
+        -30.00202304,
+        29.99847478
+      ]
+    },
+    {
+      "step": 12003,
+      "outer_iterations": 102,
+      "inner_iterations": 370,
+      "position_fixed_point_residual_um": 0.1985836100560527,
+      "contact_projected_residual_N": 0.0014206742167156012,
+      "finger_signed_forces_N": [
+        -29.9990374,
+        29.99522873
+      ]
+    },
+    {
+      "step": 12004,
+      "outer_iterations": 121,
+      "inner_iterations": 826,
+      "position_fixed_point_residual_um": 0.19061854478296822,
+      "contact_projected_residual_N": 0.0019985676196983444,
+      "finger_signed_forces_N": [
+        -29.99958901,
+        29.99715926
+      ]
+    },
+    {
+      "step": 12005,
+      "outer_iterations": 79,
+      "inner_iterations": 446,
+      "position_fixed_point_residual_um": 0.19485951904965065,
+      "contact_projected_residual_N": 0.0009767236591495389,
+      "finger_signed_forces_N": [
+        -30.00236094,
+        29.99825036
+      ]
+    },
+    {
+      "step": 12006,
+      "outer_iterations": 125,
+      "inner_iterations": 1001,
+      "position_fixed_point_residual_um": 0.19795895445853892,
+      "contact_projected_residual_N": 0.001498128314964881,
+      "finger_signed_forces_N": [
+        -30.00256559,
+        29.99968862
+      ]
+    },
+    {
+      "step": 12007,
+      "outer_iterations": 140,
+      "inner_iterations": 383,
+      "position_fixed_point_residual_um": 0.19475466031459107,
+      "contact_projected_residual_N": 0.0006985414467378611,
+      "finger_signed_forces_N": [
+        -30.00259454,
+        29.99967489
+      ]
+    },
+    {
+      "step": 12008,
+      "outer_iterations": 314,
+      "inner_iterations": 556,
+      "position_fixed_point_residual_um": 0.19531425220507917,
+      "contact_projected_residual_N": 0.0008778344989885397,
+      "finger_signed_forces_N": [
+        -30.00201824,
+        29.99899941
+      ]
+    },
+    {
+      "step": 12009,
+      "outer_iterations": 116,
+      "inner_iterations": 389,
+      "position_fixed_point_residual_um": 0.19927008090000717,
+      "contact_projected_residual_N": 0.001968933514473586,
+      "finger_signed_forces_N": [
+        -30.00162309,
+        29.99807409
+      ]
+    },
+    {
+      "step": 12010,
+      "outer_iterations": 91,
+      "inner_iterations": 561,
+      "position_fixed_point_residual_um": 0.18266128637753748,
+      "contact_projected_residual_N": 0.0015009480631354992,
+      "finger_signed_forces_N": [
+        -30.00101013,
+        29.99801218
+      ]
+    },
+    {
+      "step": 12011,
+      "outer_iterations": 66,
+      "inner_iterations": 280,
+      "position_fixed_point_residual_um": 0.19890643610408956,
+      "contact_projected_residual_N": 0.0007231341698958763,
+      "finger_signed_forces_N": [
+        -30.00118327,
+        29.99814388
+      ]
+    },
+    {
+      "step": 12012,
+      "outer_iterations": 98,
+      "inner_iterations": 219,
+      "position_fixed_point_residual_um": 0.19691134606604535,
+      "contact_projected_residual_N": 0.0015275046576102651,
+      "finger_signed_forces_N": [
+        -30.00145647,
+        29.99840484
+      ]
+    },
+    {
+      "step": 12013,
+      "outer_iterations": 86,
+      "inner_iterations": 510,
+      "position_fixed_point_residual_um": 0.19452727057601674,
+      "contact_projected_residual_N": 0.0019020528579690894,
+      "finger_signed_forces_N": [
+        -30.00168807,
+        29.9985911
+      ]
+    },
+    {
+      "step": 12014,
+      "outer_iterations": 37,
+      "inner_iterations": 283,
+      "position_fixed_point_residual_um": 0.19909565089149472,
+      "contact_projected_residual_N": 0.001247830386299255,
+      "finger_signed_forces_N": [
+        -30.00174796,
+        29.99830982
+      ]
+    },
+    {
+      "step": 12015,
+      "outer_iterations": 50,
+      "inner_iterations": 515,
+      "position_fixed_point_residual_um": 0.1719134334551441,
+      "contact_projected_residual_N": 0.0018224771555320819,
+      "finger_signed_forces_N": [
+        -30.00185743,
+        29.9982985
+      ]
+    },
+    {
+      "step": 12016,
+      "outer_iterations": 65,
+      "inner_iterations": 167,
+      "position_fixed_point_residual_um": 0.19391056762163664,
+      "contact_projected_residual_N": 0.0016215065059097945,
+      "finger_signed_forces_N": [
+        -30.0019209,
+        29.99811909
+      ]
+    },
+    {
+      "step": 12017,
+      "outer_iterations": 52,
+      "inner_iterations": 434,
+      "position_fixed_point_residual_um": 0.15552922912581613,
+      "contact_projected_residual_N": 0.0019582806134752924,
+      "finger_signed_forces_N": [
+        -30.00150743,
+        29.99827401
+      ]
+    },
+    {
+      "step": 12018,
+      "outer_iterations": 37,
+      "inner_iterations": 453,
+      "position_fixed_point_residual_um": 0.19485392467005508,
+      "contact_projected_residual_N": 0.0015487682971853725,
+      "finger_signed_forces_N": [
+        -30.00128425,
+        29.99847381
+      ]
+    },
+    {
+      "step": 12019,
+      "outer_iterations": 41,
+      "inner_iterations": 393,
+      "position_fixed_point_residual_um": 0.16154554031914856,
+      "contact_projected_residual_N": 0.001995399509348476,
+      "finger_signed_forces_N": [
+        -30.0015743,
+        29.99881947
+      ]
+    },
+    {
+      "step": 12020,
+      "outer_iterations": 66,
+      "inner_iterations": 618,
+      "position_fixed_point_residual_um": 0.18152904747856716,
+      "contact_projected_residual_N": 0.0019890708037802788,
+      "finger_signed_forces_N": [
+        -30.00178653,
+        29.99844219
+      ]
+    }
+  ]
+}

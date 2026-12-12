@@ -1,0 +1,17 @@
+210cb1473844403f6289163f30c42295d77d399968ef8529e2fcd33855adfd01  ./engine/mesh/engine.dae
+e1925845017bf307c7d465af432e8bb20cbb6ce17b10cd323af59da717753075  ./LICENSE
+4b6e1e4f1be65d918e44b03ad3604d7c02897b3b932939a8e982eee98ae0681b  ./propeller/mesh/propeller.dae
+96e28047538fc048b01b435427067cb66e8b9c478689631937679d56cde8ab9d  ./upstream/engine.xacro
+e20ae76af76a855c9c0dd3c498871c41c9011c5aad33390b53907f69ef06cf3c  ./upstream/vrx-1.0.0_usv_gazebo_thrust_plugin.cc
+052101829e20b8d81a51f4047508947e72c84acb3b8944c7d5be89cba92e3e2d  ./upstream/vrx-1.0.0_wamv_gazebo_dynamics_plugin.xacro
+ddc528ddf4928adb7c5453d13da27b2e6b18fe8f294051e02ff81fe43803083d  ./upstream/vrx-1.0.0_wamv_gazebo_thruster_config.xacro
+b5ef11386ec2be78759bb47ac86dab176390bf3f8d88571f0a887e27ce14e854  ./upstream/wamv_aft_thrusters.xacro
+602aa3908d15a2d8b68703dd5b2287a62380112c61b2070dcb44e78b89d9c0bc  ./upstream/wamv_base.urdf.xacro
+f99ffc6b983fcff42b47ea65cfd2b7f9ec215d3adf8732c0c40abcde1b4412c5  ./upstream/wamv_gazebo_dynamics_plugin.xacro
+0ddfcfb2a497229ea02cc3c89bfffbb61066bd35738c9cf7b13452fd9b59778d  ./upstream/wamv_gazebo_thruster_config.xacro
+125c882f7575e983f81f8d59b469a1f62fc691d5923d5eee976aaed2a14d6126  ./WAM-V-Base/mesh/WAM-V_Albedo.png
+be985f3bbf9d178ab9e6ab627c2a41cf16c00b18528840fb1f133d9aa7c9ff1d  ./WAM-V-Base/mesh/WAM-V-Base.dae
+2b898b4a75b620359f5903deef8e1bc6b7d91b9f513adc531df40bed8e48a6dd  ./WAM-V-Base/mesh/WAM-V_Metalness.png
+e95d4f8b5b00772215868e1e7f8d09bced6522ca2409b23142863ac036a45e99  ./WAM-V-Base/mesh/WAM-V_Normal.png
+86d4559a75f41e35b7f0c6c6e86f014742ee96cd8d5a742051a711d466cad477  ./WAM-V-Base/mesh/WamV.png
+0234c9b48e76c46ceec977934974e880c2b99e6886e5df14b9ead5bb84e16500  ./WAM-V-Base/mesh/WAM-V_Roughness.png

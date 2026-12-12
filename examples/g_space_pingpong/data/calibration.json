@@ -1,0 +1,66 @@
+{
+ "sigma_y_Pa": 27491113.303641774,
+ "calibrated_to": "ITTF Technical Leaflet T3 (ball standard), test B.7: drop from 305 mm onto a standard steel block, rebound 240 to 260 mm; target the middle, 250 mm (ball bottom above the block), in Earth air at 20 C",
+ "model": "ShellBall n=10 (600 BLT elements) with rigid-body projection, real initial spin, sealed air (1 atm, 20 C, adiabatic gamma 1.4 during the impact), E 2.318 GPa at 20 C (2.3 GPa at 23 C by the DMA ratio), nu 0.38, rho 1040, linear hardening 200 MPa (assumed), viscoelastic Prony branches 1e-2 to 1e-6 s for tan delta 0.0193 (DMA, 20 C, assumed constant over frequency)",
+ "result": {
+  "env": "earth",
+  "sigma_y_cal_Pa": 27491113.303641774,
+  "sigma_y_at_T_Pa": 27491113.303641774,
+  "E_Pa": 2318160102.8438406,
+  "T_ball_K": 293.15,
+  "impact_speed": 2.3803362105627337,
+  "vacuum_impact_speed": 2.4462420158275426,
+  "e": 0.9325267832105969,
+  "rebound_m": 0.24998754041393204,
+  "t_fall": 0.2535259879480185,
+  "t_rise": 0.2272502585862302,
+  "t_contact_ms": 0.6003746229714427,
+  "peak_force_N": 33.006747703802304,
+  "strain_max": 0.0051168286622809145,
+  "plastic_mJ": 0.5513678078349356,
+  "viscous_mJ": 0.2780967059216667,
+  "gas_dp_gauge_Pa": -1.3096723705530167e-10,
+  "gas_p_max_Pa": 101351.42796278153,
+  "wall_s": 0.05765255005098879,
+  "n": 10
+ },
+ "evaluations": [
+  [
+   18000000.0,
+   0.20480536386077802,
+   0.8419889679942302
+  ],
+  [
+   45000000.0,
+   0.27208505313558523,
+   0.9740506486056197
+  ],
+  [
+   36137051.29901539,
+   0.2676565554535603,
+   0.9658556638643377
+  ],
+  [
+   27068525.649507694,
+   0.24808388152925812,
+   0.9288726309541163
+  ],
+  [
+   27956312.855620757,
+   0.2521093315088778,
+   0.9365846756503639
+  ],
+  [
+   27491113.303641774,
+   0.24998754041393204,
+   0.9325267832105969
+  ],
+  [
+   27501113.303641785,
+   0.2500329546777983,
+   0.932613801927834
+  ]
+ ],
+ "wall_s": 1.0798245719633996,
+ "date": "2026-11-14"
+}

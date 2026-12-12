@@ -1,0 +1,92 @@
+{
+  "basketball": {
+    "reference_params": [
+      40000000.0,
+      1115.2406653147525,
+      0.0006
+    ],
+    "mass_kg": 0.6,
+    "diameter_m": 0.24191551349968093,
+    "circumference_m": 0.76,
+    "thickness_m": 0.003,
+    "gauge_pressure_Pa": 55000.0,
+    "test_drop_m": 1.8,
+    "rebound_m": 1.0649751159806722,
+    "reference_rebound_range_m": [
+      1.035,
+      1.085
+    ]
+  },
+  "soccer": {
+    "reference_params": [
+      30000000.0,
+      972.1136587281694,
+      0.00035
+    ],
+    "mass_kg": 0.43,
+    "diameter_m": 0.21963382146681557,
+    "circumference_m": 0.69,
+    "thickness_m": 0.003,
+    "gauge_pressure_Pa": 80000.0,
+    "test_drop_m": 2.0,
+    "rebound_m": 1.4453921679455835,
+    "reference_rebound_range_m": [
+      1.35,
+      1.55
+    ]
+  },
+  "volleyball": {
+    "reference_params": [
+      25000000.0,
+      992.409598685236,
+      0.00059
+    ],
+    "mass_kg": 0.27,
+    "diameter_m": 0.21008452488130186,
+    "circumference_m": 0.66,
+    "thickness_m": 0.002,
+    "gauge_pressure_Pa": 30500.0,
+    "test_drop_m": 1.0,
+    "rebound_m": 0.6316104551144714,
+    "reference_rebound_range_m": [
+      0.6,
+      0.66
+    ]
+  },
+  "handball": {
+    "reference_params": [
+      18000000.0,
+      1059.814098759894,
+      0.00069
+    ],
+    "mass_kg": 0.45,
+    "diameter_m": 0.1878028328484365,
+    "circumference_m": 0.59,
+    "thickness_m": 0.004,
+    "gauge_pressure_Pa": 30000.0,
+    "test_drop_m": 2.0,
+    "rebound_m": 0.9981872296087915,
+    "reference_rebound_range_m": [
+      0.9,
+      1.1
+    ]
+  },
+  "futsal": {
+    "reference_params": [
+      28000000.0,
+      1072.7589059826369,
+      0.00163
+    ],
+    "mass_kg": 0.42,
+    "diameter_m": 0.20053522829578813,
+    "circumference_m": 0.63,
+    "thickness_m": 0.0032,
+    "gauge_pressure_Pa": 65000.0,
+    "test_drop_m": 2.0,
+    "rebound_m": 0.5747851972443501,
+    "reference_rebound_range_m": [
+      0.5,
+      0.65
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# compiled extension module (built by scripts/build/build_native.py)
+_native*.so
+_native*.pyd

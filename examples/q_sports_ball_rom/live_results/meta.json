@@ -1,0 +1,1302 @@
+{
+  "calls": [
+    {
+      "request": {
+        "instruction": "Select informative observations jointly for all specimens to estimate modulus, density and Kelvin-Voigt damping time. The five balls are hollow sports balls with different effective walls. The solver fits all samples. Give one short sentence of reasoning.",
+        "evidence": {
+          "available": {
+            "compression": "diameter loss (m) at a 1 N load",
+            "impulse": "normal contact impulse (N s)",
+            "trajectory": "center heights (m) during and after impact",
+            "free_fall": "pre-impact acceleration (m/s2)"
+          },
+          "records": {
+            "basketball": {
+              "compression": [
+                0.00023218
+              ],
+              "impulse": [
+                3.52879628
+              ],
+              "trajectory": [
+                0.11938243,
+                0.11156963,
+                0.10960238,
+                0.11448633,
+                0.12206363,
+                0.12997066,
+                0.13742402,
+                0.17041616,
+                0.22439088,
+                0.27270269,
+                0.3154186,
+                0.35241487
+              ],
+              "free_fall": [
+                9.80892032
+              ]
+            },
+            "soccer": {
+              "compression": [
+                0.0002067
+              ],
+              "impulse": [
+                2.59425794
+              ],
+              "trajectory": [
+                0.10831851,
+                0.10062001,
+                0.10007118,
+                0.1066742,
+                0.114888,
+                0.12315747,
+                0.13137416,
+                0.16716634,
+                0.22608974,
+                0.27945971,
+                0.32720816,
+                0.36924663
+              ],
+              "free_fall": [
+                9.8100013
+              ]
+            },
+            "volleyball": {
+              "compression": [
+                0.00053716
+              ],
+              "impulse": [
+                1.56695534
+              ],
+              "trajectory": [
+                0.10347228,
+                0.09566434,
+                0.09414637,
+                0.0994541,
+                0.10700212,
+                0.1146952,
+                0.12217932,
+                0.15520917,
+                0.20906057,
+                0.25774388,
+                0.30030727,
+                0.33751562
+              ],
+              "free_fall": [
+                9.81060527
+              ]
+            },
+            "handball": {
+              "compression": [
+                0.00037807
+              ],
+              "impulse": [
+                2.5469363
+              ],
+              "trajectory": [
+                0.09223584,
+                0.0843511,
+                0.08235452,
+                0.08674637,
+                0.09368472,
+                0.10091495,
+                0.10790612,
+                0.13895111,
+                0.18934739,
+                0.23421538,
+                0.27354522,
+                0.30699558
+              ],
+              "free_fall": [
+                9.81131559
+              ]
+            },
+            "futsal": {
+              "compression": [
+                0.00024405
+              ],
+              "impulse": [
+                2.18001061
+              ],
+              "trajectory": [
+                0.09887044,
+                0.0920261,
+                0.09205013,
+                0.09674907,
+                0.10260348,
+                0.10826926,
+                0.11382166,
+                0.13799982,
+                0.17667002,
+                0.2098372,
+                0.23714849,
+                0.25907938
+              ],
+              "free_fall": [
+                9.81113617
+              ]
+            }
+          },
+          "outer_radius_wall_thickness_m": {
+            "basketball": [
+              0.12095775674984047,
+              0.003
+            ],
+            "soccer": [
+              0.10981691073340778,
+              0.003
+            ],
+            "volleyball": [
+              0.10504226244065093,
+              0.002
+            ],
+            "handball": [
+              0.09390141642421825,
+              0.004
+            ],
+            "futsal": [
+              0.10026761414789406,
+              0.0032
+            ]
+          }
+        },
+        "spec": {
+          "type": "function",
+          "name": "select_signals",
+          "description": "Select the records for fitting three material parameters.",
+          "strict": true,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "signals": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "compression",
+                    "impulse",
+                    "trajectory",
+                    "free_fall"
+                  ]
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "signals",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "response": {
+        "output": {
+          "signals": [
+            "compression",
+            "impulse",
+            "trajectory",
+            "free_fall"
+          ],
+          "reason": "These signals are selected to estimate the modulus, density, and Kelvin-Voigt damping time of the five balls, as the compression signal provides information on the material's stiffness, the impulse signal provides information on the material's energy dissipation, and the trajectory signal provides information on the material's deformation behavior."
+        },
+        "usage": {
+          "completion_tokens": 89,
+          "prompt_tokens": 887,
+          "total_tokens": 976,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "instruction": "Assess the fit separately for each named sports ball, using its construction. Density is effective moving mass per wall volume. Damping is an effective assigned model coefficient. Report an advisory approve, flag or reject verdict with a single short reason; truth is hidden.",
+        "evidence": {
+          "basketball": {
+            "E_MPa": 40.51496527013081,
+            "density_kg_m3": 1122.9912804715009,
+            "tau_microseconds": 598.0592665248071
+          },
+          "soccer": {
+            "E_MPa": 30.11363891481312,
+            "density_kg_m3": 974.8706764241791,
+            "tau_microseconds": 349.31821061800304
+          },
+          "volleyball": {
+            "E_MPa": 24.871638079010282,
+            "density_kg_m3": 988.4839609515649,
+            "tau_microseconds": 591.0846905379378
+          },
+          "handball": {
+            "E_MPa": 17.98912063275562,
+            "density_kg_m3": 1059.1752756327135,
+            "tau_microseconds": 689.9622206594826
+          },
+          "futsal": {
+            "E_MPa": 28.110757688302105,
+            "density_kg_m3": 1074.9084042459222,
+            "tau_microseconds": 1627.8098001504484
+          }
+        },
+        "spec": {
+          "type": "function",
+          "name": "review",
+          "description": "Assess each material",
+          "strict": true,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "basketball": {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "flag",
+                  "reject"
+                ]
+              },
+              "soccer": {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "flag",
+                  "reject"
+                ]
+              },
+              "volleyball": {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "flag",
+                  "reject"
+                ]
+              },
+              "handball": {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "flag",
+                  "reject"
+                ]
+              },
+              "futsal": {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "flag",
+                  "reject"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "basketball",
+              "soccer",
+              "volleyball",
+              "handball",
+              "futsal",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "response": {
+        "output": {
+          "basketball": "approve",
+          "soccer": "approve",
+          "volleyball": "approve",
+          "handball": "approve",
+          "futsal": "reject",
+          "reason": "futsal has the highest damping coefficient"
+        },
+        "usage": {
+          "completion_tokens": 64,
+          "prompt_tokens": 347,
+          "total_tokens": 411,
+          "prompt_tokens_details": {
+            "cached_tokens": 44
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "instruction": "Choose the next retained mode count to test for each ball, or select a tested model. Target: fastest tested model with center-height RMSE <=5 mm on the 0.50 m drop. Test at least two candidates before stopping, and select the fastest eligible tested candidate. Use full FEM only when no eligible model is found. All choices use the same POD basis.",
+        "evidence": {
+          "tested": {
+            "basketball": [
+              {
+                "modes": 32,
+                "rmse_mm": 1.17e-05,
+                "rom_s": 0.0058705
+              },
+              {
+                "modes": 24,
+                "rmse_mm": 0.000568,
+                "rom_s": 0.0057822
+              }
+            ],
+            "soccer": [
+              {
+                "modes": 24,
+                "rmse_mm": 0.001854,
+                "rom_s": 0.0057293
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 0.0003303,
+                "rom_s": 0.0058447
+              }
+            ],
+            "volleyball": [
+              {
+                "modes": 24,
+                "rmse_mm": 2.84e-05,
+                "rom_s": 0.0058698
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 4.5e-06,
+                "rom_s": 0.005971
+              }
+            ],
+            "handball": [
+              {
+                "modes": 24,
+                "rmse_mm": 2.1e-06,
+                "rom_s": 0.0057167
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 0.0,
+                "rom_s": 0.0058337
+              }
+            ],
+            "futsal": [
+              {
+                "modes": 24,
+                "rmse_mm": 0.0002591,
+                "rom_s": 0.0057155
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 4.3e-05,
+                "rom_s": 0.0058341
+              }
+            ]
+          },
+          "material": {
+            "basketball": {
+              "E_MPa": 40.51496527013081,
+              "density_kg_m3": 1122.9912804715009,
+              "tau_microseconds": 598.0592665248071
+            },
+            "soccer": {
+              "E_MPa": 30.11363891481312,
+              "density_kg_m3": 974.8706764241791,
+              "tau_microseconds": 349.31821061800304
+            },
+            "volleyball": {
+              "E_MPa": 24.871638079010282,
+              "density_kg_m3": 988.4839609515649,
+              "tau_microseconds": 591.0846905379378
+            },
+            "handball": {
+              "E_MPa": 17.98912063275562,
+              "density_kg_m3": 1059.1752756327135,
+              "tau_microseconds": 689.9622206594826
+            },
+            "futsal": {
+              "E_MPa": 28.110757688302105,
+              "density_kg_m3": 1074.9084042459222,
+              "tau_microseconds": 1627.8098001504484
+            }
+          }
+        },
+        "spec": {
+          "type": "function",
+          "name": "choose_modes",
+          "description": "Choose action per ball",
+          "strict": true,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "basketball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "24",
+                  "32"
+                ]
+              },
+              "soccer": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "24",
+                  "32"
+                ]
+              },
+              "volleyball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "24",
+                  "32"
+                ]
+              },
+              "handball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "24",
+                  "32"
+                ]
+              },
+              "futsal": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "24",
+                  "32"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "basketball",
+              "soccer",
+              "volleyball",
+              "handball",
+              "futsal",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "response": {
+        "output": {
+          "basketball": "32",
+          "soccer": "24",
+          "volleyball": "24",
+          "handball": "24",
+          "futsal": "24",
+          "reason": "All models have the same POD basis and are eligible for testing."
+        },
+        "usage": {
+          "completion_tokens": 75,
+          "prompt_tokens": 405,
+          "total_tokens": 480,
+          "prompt_tokens_details": {
+            "cached_tokens": 44
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "instruction": "Choose the next retained mode count to test for each ball, or select a tested model. Target: fastest tested model with center-height RMSE <=5 mm on the 0.50 m drop. Test at least two candidates before stopping, and select the fastest eligible tested candidate. Use full FEM only when no eligible model is found. All choices use the same POD basis.",
+        "evidence": {
+          "tested": {
+            "basketball": [
+              {
+                "modes": 32,
+                "rmse_mm": 1.17e-05,
+                "rom_s": 0.0058705
+              },
+              {
+                "modes": 24,
+                "rmse_mm": 0.000568,
+                "rom_s": 0.0057822
+              }
+            ],
+            "soccer": [
+              {
+                "modes": 24,
+                "rmse_mm": 0.001854,
+                "rom_s": 0.0057293
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 0.0003303,
+                "rom_s": 0.0058447
+              }
+            ],
+            "volleyball": [
+              {
+                "modes": 24,
+                "rmse_mm": 2.84e-05,
+                "rom_s": 0.0058698
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 4.5e-06,
+                "rom_s": 0.005971
+              }
+            ],
+            "handball": [
+              {
+                "modes": 24,
+                "rmse_mm": 2.1e-06,
+                "rom_s": 0.0057167
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 0.0,
+                "rom_s": 0.0058337
+              }
+            ],
+            "futsal": [
+              {
+                "modes": 24,
+                "rmse_mm": 0.0002591,
+                "rom_s": 0.0057155
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 4.3e-05,
+                "rom_s": 0.0058341
+              }
+            ]
+          },
+          "material": {
+            "basketball": {
+              "E_MPa": 40.51496527013081,
+              "density_kg_m3": 1122.9912804715009,
+              "tau_microseconds": 598.0592665248071
+            },
+            "soccer": {
+              "E_MPa": 30.11363891481312,
+              "density_kg_m3": 974.8706764241791,
+              "tau_microseconds": 349.31821061800304
+            },
+            "volleyball": {
+              "E_MPa": 24.871638079010282,
+              "density_kg_m3": 988.4839609515649,
+              "tau_microseconds": 591.0846905379378
+            },
+            "handball": {
+              "E_MPa": 17.98912063275562,
+              "density_kg_m3": 1059.1752756327135,
+              "tau_microseconds": 689.9622206594826
+            },
+            "futsal": {
+              "E_MPa": 28.110757688302105,
+              "density_kg_m3": 1074.9084042459222,
+              "tau_microseconds": 1627.8098001504484
+            }
+          }
+        },
+        "spec": {
+          "type": "function",
+          "name": "choose_modes",
+          "description": "Choose action per ball",
+          "strict": true,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "basketball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "24"
+                ]
+              },
+              "soccer": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "32"
+                ]
+              },
+              "volleyball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "32"
+                ]
+              },
+              "handball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "32"
+                ]
+              },
+              "futsal": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "32"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "basketball",
+              "soccer",
+              "volleyball",
+              "handball",
+              "futsal",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "response": {
+        "output": {
+          "basketball": "24",
+          "soccer": "32",
+          "volleyball": "32",
+          "handball": "32",
+          "futsal": "32",
+          "reason": "No faster tested model found"
+        },
+        "usage": {
+          "completion_tokens": 66,
+          "prompt_tokens": 547,
+          "total_tokens": 613,
+          "prompt_tokens_details": {
+            "cached_tokens": 127
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "instruction": "Choose the next retained mode count to test for each ball, or select a tested model. Target: fastest tested model with center-height RMSE <=5 mm on the 0.50 m drop. Test at least two candidates before stopping, and select the fastest eligible tested candidate. Use full FEM only when no eligible model is found. All choices use the same POD basis.",
+        "evidence": {
+          "tested": {
+            "basketball": [
+              {
+                "modes": 32,
+                "rmse_mm": 1.17e-05,
+                "rom_s": 0.0058705
+              },
+              {
+                "modes": 24,
+                "rmse_mm": 0.000568,
+                "rom_s": 0.0057822
+              }
+            ],
+            "soccer": [
+              {
+                "modes": 24,
+                "rmse_mm": 0.001854,
+                "rom_s": 0.0057293
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 0.0003303,
+                "rom_s": 0.0058447
+              }
+            ],
+            "volleyball": [
+              {
+                "modes": 24,
+                "rmse_mm": 2.84e-05,
+                "rom_s": 0.0058698
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 4.5e-06,
+                "rom_s": 0.005971
+              }
+            ],
+            "handball": [
+              {
+                "modes": 24,
+                "rmse_mm": 2.1e-06,
+                "rom_s": 0.0057167
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 0.0,
+                "rom_s": 0.0058337
+              }
+            ],
+            "futsal": [
+              {
+                "modes": 24,
+                "rmse_mm": 0.0002591,
+                "rom_s": 0.0057155
+              },
+              {
+                "modes": 32,
+                "rmse_mm": 4.3e-05,
+                "rom_s": 0.0058341
+              }
+            ]
+          },
+          "material": {
+            "basketball": {
+              "E_MPa": 40.51496527013081,
+              "density_kg_m3": 1122.9912804715009,
+              "tau_microseconds": 598.0592665248071
+            },
+            "soccer": {
+              "E_MPa": 30.11363891481312,
+              "density_kg_m3": 974.8706764241791,
+              "tau_microseconds": 349.31821061800304
+            },
+            "volleyball": {
+              "E_MPa": 24.871638079010282,
+              "density_kg_m3": 988.4839609515649,
+              "tau_microseconds": 591.0846905379378
+            },
+            "handball": {
+              "E_MPa": 17.98912063275562,
+              "density_kg_m3": 1059.1752756327135,
+              "tau_microseconds": 689.9622206594826
+            },
+            "futsal": {
+              "E_MPa": 28.110757688302105,
+              "density_kg_m3": 1074.9084042459222,
+              "tau_microseconds": 1627.8098001504484
+            }
+          }
+        },
+        "spec": {
+          "type": "function",
+          "name": "choose_modes",
+          "description": "Choose action per ball",
+          "strict": true,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "basketball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "select_24"
+                ]
+              },
+              "soccer": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "select_24"
+                ]
+              },
+              "volleyball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "select_24"
+                ]
+              },
+              "handball": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "select_24"
+                ]
+              },
+              "futsal": {
+                "type": "string",
+                "enum": [
+                  "4",
+                  "8",
+                  "12",
+                  "16",
+                  "select_24"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "basketball",
+              "soccer",
+              "volleyball",
+              "handball",
+              "futsal",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "response": {
+        "output": {
+          "basketball": "select_24",
+          "soccer": "select_24",
+          "volleyball": "select_24",
+          "handball": "select_24",
+          "futsal": "select_24",
+          "reason": "No faster tested model found"
+        },
+        "usage": {
+          "completion_tokens": 86,
+          "prompt_tokens": 690,
+          "total_tokens": 776,
+          "prompt_tokens_details": {
+            "cached_tokens": 156
+          }
+        }
+      }
+    }
+  ],
+  "provider": {
+    "model": "Meta Llama 3.2 3B Instruct",
+    "weights": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "engine": "b12833-31b1752ed",
+    "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+    "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "revision": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8",
+    "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+    "temperature": 0,
+    "seed": 42,
+    "reasoning_budget": 0
+  },
+  "fits": {
+    "basketball": {
+      "E_MPa": 40.51496527013081,
+      "density_kg_m3": 1122.9912804715009,
+      "tau_microseconds": 598.0592665248071
+    },
+    "soccer": {
+      "E_MPa": 30.11363891481312,
+      "density_kg_m3": 974.8706764241791,
+      "tau_microseconds": 349.31821061800304
+    },
+    "volleyball": {
+      "E_MPa": 24.871638079010282,
+      "density_kg_m3": 988.4839609515649,
+      "tau_microseconds": 591.0846905379378
+    },
+    "handball": {
+      "E_MPa": 17.98912063275562,
+      "density_kg_m3": 1059.1752756327135,
+      "tau_microseconds": 689.9622206594826
+    },
+    "futsal": {
+      "E_MPa": 28.110757688302105,
+      "density_kg_m3": 1074.9084042459222,
+      "tau_microseconds": 1627.8098001504484
+    }
+  },
+  "selected_signals": [
+    "compression",
+    "free_fall",
+    "impulse",
+    "trajectory"
+  ],
+  "review": {
+    "basketball": "approve",
+    "soccer": "approve",
+    "volleyball": "approve",
+    "handball": "approve",
+    "futsal": "reject",
+    "reason": "futsal has the highest damping coefficient"
+  },
+  "selection_trials": {
+    "basketball_32": {
+      "modes": 32,
+      "rmse_mm": 1.1722826546058e-05,
+      "rom_s": 0.005870472996321041,
+      "full_s": 0.006594424994545989,
+      "speedup": 1.1233208974266027,
+      "rom_times": [
+        0.005874921997019555,
+        0.005853091002791189,
+        0.005865243001608178,
+        0.005870472996321041,
+        0.005874048998521175
+      ],
+      "full_times": [
+        0.006627799004490953,
+        0.0066350339984637685,
+        0.006594424994545989,
+        0.006594186001166236,
+        0.006585347997315694
+      ]
+    },
+    "soccer_24": {
+      "modes": 24,
+      "rmse_mm": 0.0018540133420286739,
+      "rom_s": 0.005729263000830542,
+      "full_s": 0.006548708995978814,
+      "speedup": 1.1430281687242287,
+      "rom_times": [
+        0.005713103004381992,
+        0.005707222000637557,
+        0.005729263000830542,
+        0.005739913998695556,
+        0.005753619996539783
+      ],
+      "full_times": [
+        0.00657348499953514,
+        0.0065543400050955825,
+        0.006548708995978814,
+        0.006533510000735987,
+        0.006541445000038948
+      ]
+    },
+    "volleyball_24": {
+      "modes": 24,
+      "rmse_mm": 2.8387693744814434e-05,
+      "rom_s": 0.005869792003068142,
+      "full_s": 0.00670768300187774,
+      "speedup": 1.142746284429096,
+      "rom_times": [
+        0.005895110996789299,
+        0.00585893099923851,
+        0.0058723170004668646,
+        0.005869792003068142,
+        0.005860433004272636
+      ],
+      "full_times": [
+        0.006729063999955542,
+        0.006702532002236694,
+        0.00670768300187774,
+        0.006707813001412433,
+        0.006679229001747444
+      ]
+    },
+    "handball_24": {
+      "modes": 24,
+      "rmse_mm": 2.065431566897939e-06,
+      "rom_s": 0.005716699997719843,
+      "full_s": 0.006544141004269477,
+      "speedup": 1.1447410231216728,
+      "rom_times": [
+        0.005758900006185286,
+        0.005708542994398158,
+        0.005728743002691772,
+        0.0056998569998540916,
+        0.005716699997719843
+      ],
+      "full_times": [
+        0.006549099001858849,
+        0.006544141004269477,
+        0.006529190999572165,
+        0.006547976998263039,
+        0.006521037001220975
+      ]
+    },
+    "futsal_24": {
+      "modes": 24,
+      "rmse_mm": 0.0002591183682796258,
+      "rom_s": 0.0057154579990310594,
+      "full_s": 0.006567935000930447,
+      "speedup": 1.14915287664504,
+      "rom_times": [
+        0.005737529994803481,
+        0.005737308994866908,
+        0.005712130994652398,
+        0.00571077800123021,
+        0.0057154579990310594
+      ],
+      "full_times": [
+        0.006660302999080159,
+        0.006582703004823998,
+        0.006553537998115644,
+        0.006567935000930447,
+        0.006565651005075779
+      ]
+    },
+    "basketball_24": {
+      "modes": 24,
+      "rmse_mm": 0.0005679847504687328,
+      "rom_s": 0.005782205000286922,
+      "full_s": 0.006594424994545989,
+      "speedup": 1.1404689031638904,
+      "rom_times": [
+        0.005854533003002871,
+        0.005806051005492918,
+        0.005775953002739698,
+        0.005760293002822436,
+        0.005782205000286922
+      ],
+      "full_times": [
+        0.006627799004490953,
+        0.0066350339984637685,
+        0.006594424994545989,
+        0.006594186001166236,
+        0.006585347997315694
+      ]
+    },
+    "soccer_32": {
+      "modes": 32,
+      "rmse_mm": 0.00033026292078292685,
+      "rom_s": 0.00584468399756588,
+      "full_s": 0.006548708995978814,
+      "speedup": 1.1204556138032675,
+      "rom_times": [
+        0.005860102995939087,
+        0.005851837006048299,
+        0.00584468399756588,
+        0.00581170100485906,
+        0.005842739999934565
+      ],
+      "full_times": [
+        0.00657348499953514,
+        0.0065543400050955825,
+        0.006548708995978814,
+        0.006533510000735987,
+        0.006541445000038948
+      ]
+    },
+    "volleyball_32": {
+      "modes": 32,
+      "rmse_mm": 4.477029550424229e-06,
+      "rom_s": 0.0059709550041588955,
+      "full_s": 0.00670768300187774,
+      "speedup": 1.1233852871451382,
+      "rom_times": [
+        0.005990863995975815,
+        0.005963039999187458,
+        0.005964010997558944,
+        0.00597308899887139,
+        0.0059709550041588955
+      ],
+      "full_times": [
+        0.006729063999955542,
+        0.006702532002236694,
+        0.00670768300187774,
+        0.006707813001412433,
+        0.006679229001747444
+      ]
+    },
+    "handball_32": {
+      "modes": 32,
+      "rmse_mm": 2.789869700144863e-08,
+      "rom_s": 0.005833712995809037,
+      "full_s": 0.006544141004269477,
+      "speedup": 1.1217797325598318,
+      "rom_times": [
+        0.005833712995809037,
+        0.005834996001794934,
+        0.005824154999572784,
+        0.005845765997946728,
+        0.005828483001096174
+      ],
+      "full_times": [
+        0.006549099001858849,
+        0.006544141004269477,
+        0.006529190999572165,
+        0.006547976998263039,
+        0.006521037001220975
+      ]
+    },
+    "futsal_32": {
+      "modes": 32,
+      "rmse_mm": 4.301718367767805e-05,
+      "rom_s": 0.005834103998495266,
+      "full_s": 0.006567935000930447,
+      "speedup": 1.1257829827209886,
+      "rom_times": [
+        0.005865223000000697,
+        0.005834103998495266,
+        0.005841006997798104,
+        0.005824124003993347,
+        0.005824877000122797
+      ],
+      "full_times": [
+        0.006660302999080159,
+        0.006582703004823998,
+        0.006553537998115644,
+        0.006567935000930447,
+        0.006565651005075779
+      ]
+    }
+  },
+  "final_modes": {
+    "basketball": 24,
+    "soccer": 24,
+    "volleyball": 24,
+    "handball": 24,
+    "futsal": 24
+  },
+  "held_out": {
+    "basketball": {
+      "modes": 24,
+      "rmse_mm": 0.0013537871463121227,
+      "rom_s": 0.005788667003798764,
+      "full_s": 0.0066323580031166784,
+      "speedup": 1.145748753342393,
+      "rom_times": [
+        0.005820607002533507,
+        0.005788536996988114,
+        0.005784458997368347,
+        0.005788667003798764,
+        0.0057924439970520325
+      ],
+      "full_times": [
+        0.006739332995493896,
+        0.006682914994598832,
+        0.006626087000768166,
+        0.006613242003368214,
+        0.0066323580031166784
+      ]
+    },
+    "soccer": {
+      "modes": 24,
+      "rmse_mm": 0.01176068685944362,
+      "rom_s": 0.005807603003631812,
+      "full_s": 0.0066497919979155995,
+      "speedup": 1.1450149043860471,
+      "rom_times": [
+        0.005836609001562465,
+        0.005799587997898925,
+        0.005783497006632388,
+        0.005838442004460376,
+        0.005807603003631812
+      ],
+      "full_times": [
+        0.007197879000159446,
+        0.0066497919979155995,
+        0.0066403739983798005,
+        0.0066345320010441355,
+        0.006724534003296867
+      ]
+    },
+    "volleyball": {
+      "modes": 24,
+      "rmse_mm": 0.0010654711785096256,
+      "rom_s": 0.005989751000015531,
+      "full_s": 0.006942831998458132,
+      "speedup": 1.1591186342203759,
+      "rom_times": [
+        0.006010981996951159,
+        0.005994821003696416,
+        0.005989751000015531,
+        0.0059710049972636625,
+        0.0059786500059999526
+      ],
+      "full_times": [
+        0.006969782996748108,
+        0.0069534520007437095,
+        0.006942831998458132,
+        0.0068918739998480305,
+        0.00687979199574329
+      ]
+    },
+    "handball": {
+      "modes": 24,
+      "rmse_mm": 0.014762157739993668,
+      "rom_s": 0.005799518003186677,
+      "full_s": 0.006630385003518313,
+      "speedup": 1.1432648368149039,
+      "rom_times": [
+        0.005812242001411505,
+        0.005806191002193373,
+        0.005799518003186677,
+        0.005795921002572868,
+        0.005790920993604232
+      ],
+      "full_times": [
+        0.006622209002671298,
+        0.006653208001807798,
+        0.006630385003518313,
+        0.006634502999077085,
+        0.006629954004893079
+      ]
+    },
+    "futsal": {
+      "modes": 24,
+      "rmse_mm": 0.0012395559678836509,
+      "rom_s": 0.005792574003862683,
+      "full_s": 0.00666866800020216,
+      "speedup": 1.1512443338238352,
+      "rom_times": [
+        0.0057908009985112585,
+        0.005805598993902095,
+        0.005790360999526456,
+        0.005792574003862683,
+        0.005816099001094699
+      ],
+      "full_times": [
+        0.006687754997983575,
+        0.006660611994448118,
+        0.00666866800020216,
+        0.006659830003627576,
+        0.006670931994449347
+      ]
+    }
+  },
+  "truth_for_scoring": {
+    "basketball": [
+      40000000.0,
+      1115.2406653147525,
+      0.0006
+    ],
+    "soccer": [
+      30000000.0,
+      972.1136587281694,
+      0.00035
+    ],
+    "volleyball": [
+      25000000.0,
+      992.409598685236,
+      0.00059
+    ],
+    "handball": [
+      18000000.0,
+      1059.814098759894,
+      0.00069
+    ],
+    "futsal": [
+      28000000.0,
+      1072.7589059826369,
+      0.00163
+    ]
+  },
+  "complete": true
+}

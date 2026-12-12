@@ -1,0 +1,102 @@
+{
+  "start_SI": [
+    22813981.583435785,
+    1227.455016590556,
+    0.000145
+  ],
+  "estimate_SI": [
+    24805627.089335386,
+    1102.4740413277525,
+    0.00021008441863636912
+  ],
+  "height_RMSE_mm": 5.124394077040635,
+  "evidence": {
+    "fitted": {
+      "effective_shell_modulus_MPa": 24.805627089335385,
+      "effective_shell_density_kg_m3": 1102.4740413277525,
+      "Rayleigh_stiffness_damping_seconds": 0.00021008441863636912
+    },
+    "fit": "19 rebound heights from one filmed pressurized tennis ball, 5.12 mm RMS height residual, not unique specimen identification. Effective shell includes rubber and felt. C = beta K with positive-semidefinite K.",
+    "comparisons": "Compression on another tennis ball gave 15.55 MPa, an impulse measurement on another ball gave 1350 kg/m3. In this project, matching restitution 0.70 at 5.94 m/s gave beta 0.0002211 s; fitting two rebound heights gave beta 0.000270 s. These are calibration comparisons, not independent bounds."
+  },
+  "instruction": "Independently assess physical plausibility for each of the three effective parameters in this rebound model. Return a verdict and reason per property; distinct material-specific measurements are not requested.",
+  "reviews": [
+    {
+      "provider": {
+        "model": "Microsoft Phi-4",
+        "weights": "phi-4-Q4_K.gguf",
+        "engine": "b12833-31b1752ed",
+        "repo": "microsoft/phi-4-gguf",
+        "revision": "6edc2ef6664b739a8e11e62f2672ff6afe0c15ac",
+        "sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f",
+        "temperature": 0,
+        "seed": 42,
+        "reasoning_budget": 0
+      },
+      "result": {
+        "output": {
+          "modulus": {
+            "verdict": "reasonable",
+            "reason": "The effective shell modulus of 24.81 MPa is within a plausible range for composite materials like those found in tennis balls, which typically consist of rubber and felt. The comparison value of 15.55 MPa from compression tests on another tennis ball supports this, as it is within the same order of magnitude."
+          },
+          "density": {
+            "verdict": "reasonable",
+            "reason": "The effective shell density of 1102.47 kg/m\u00b3 is plausible for a composite material like a tennis ball, which includes both rubber and felt. The comparison value of 1350 kg/m\u00b3 from an impulse measurement on another ball is close, indicating that the density is within a reasonable range for such materials."
+          },
+          "damping": {
+            "verdict": "reasonable",
+            "reason": "The Rayleigh stiffness damping value of 0.000210084 seconds is consistent with the calibration comparisons provided. The beta values from matching restitution and fitting rebound heights (0.0002211 s and 0.000270 s, respectively) are close to the fitted value, suggesting that the damping parameter is plausible for the rebound model."
+          }
+        },
+        "usage": {
+          "completion_tokens": 265,
+          "prompt_tokens": 252,
+          "total_tokens": 517,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "provider": {
+        "model": "gpt-6.2-astra",
+        "provider": "OpenAI Responses API"
+      },
+      "result": {
+        "output": {
+          "modulus": {
+            "verdict": "reasonable",
+            "reason": "24.81 MPa is about 1.6 times the 15.55 MPa compression result on another ball, a plausible difference between a rebound-model stiffness for a rubber\u2013felt shell and a compression-based estimate."
+          },
+          "density": {
+            "verdict": "reasonable",
+            "reason": "1102 kg/m\u00b3 is about 18% below the 1350 kg/m\u00b3 impulse estimate on another ball. It is plausible for a rubber\u2013felt composite whose effective density depends on the shell volume represented."
+          },
+          "damping": {
+            "verdict": "reasonable",
+            "reason": "With positive beta and positive-semidefinite K, C = beta K dissipates rather than supplies energy. The magnitude, 0.000210 s, is close to the restitution calibration of 0.0002211 s and of the same scale as the two-height calibration of 0.000270 s; neither comparison independently validates it."
+          }
+        },
+        "id": "resp_0da143916566e6f9006b1101ae522087d1a36b1dda63586038",
+        "model": "gpt-6.2-astra",
+        "usage": {
+          "input_tokens": 469,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 204,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 673
+        }
+      }
+    }
+  ]
+}

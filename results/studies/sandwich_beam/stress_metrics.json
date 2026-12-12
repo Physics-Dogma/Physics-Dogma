@@ -1,0 +1,17 @@
+{
+ "section_x": 0.12375,
+ "vm_faces_max_rel_err": 4.690493698911169e-05,
+ "vm_core_max_rel_err": 6.32572881484883e-05,
+ "vm_along_span_max_rel_err_20_to_80pct": {
+  "top face": 0.0016262266750040055,
+  "core mid-height": 8.770799836665955e-05
+ },
+ "tip_mm": 1.2453080038614142,
+ "mesh": [
+  100,
+  6,
+  4,
+  12
+ ],
+ "n_dofs": 169239
+}

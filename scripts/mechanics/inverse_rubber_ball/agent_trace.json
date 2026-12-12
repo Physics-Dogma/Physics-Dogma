@@ -1,0 +1,87 @@
+{
+  "experiment": "Synthetic ball, preconfigured drop and plate tests",
+  "inspection": {
+    "at_initial_E_Pa_tau_s": [
+      600000.0,
+      0.00025
+    ],
+    "individual": {
+      "free_fall_height": {
+        "rows": 23,
+        "rank": 0,
+        "singular_values": [
+          0.0,
+          0.0
+        ]
+      },
+      "impact_rebound_height": {
+        "rows": 24,
+        "rank": 2,
+        "singular_values": [
+          114.82402184532289,
+          19.400792420722414
+        ]
+      },
+      "plate_compression": {
+        "rows": 1,
+        "rank": 1,
+        "singular_values": [
+          23.49178690988835
+        ]
+      }
+    },
+    "combined": {
+      "rows": 48,
+      "rank": 2,
+      "singular_values": [
+        114.85536720395503,
+        30.348894806094606
+      ]
+    }
+  },
+  "agent_decision": {
+    "fit_signals": [
+      "impact_rebound_height",
+      "plate_compression"
+    ],
+    "reason": "Free fall has zero material sensitivity. Impact and rebound distinguish both parameters locally. Compression strengthens the weaker sensitivity direction.",
+    "validation_checks": [
+      "new_drop_trajectory",
+      "new_load_compression"
+    ],
+    "reason_for_checks": "Test motion at a different drop height and the force-displacement response at a different plate load with the fitted material fixed."
+  },
+  "solver_result": {
+    "fit_signals": [
+      "impact_rebound_height",
+      "plate_compression"
+    ],
+    "height_samples_used": 24,
+    "fit": {
+      "fit_E_Pa_tau_s": [
+        1154017.578384711,
+        0.00012679150976034105
+      ],
+      "dynamic_training_RMSE_mm": 0.06948386055803112,
+      "static_training_error_mm": -0.009976198191412149,
+      "evaluations": 6,
+      "weighted_log_sensitivity_rank_at_fit": 2,
+      "optimization_bounds_active": [
+        0,
+        0
+      ]
+    },
+    "held_out": {
+      "new_drop_trajectory": {
+        "release_height_m": 0.016,
+        "rmse_mm": 0.13326445483510865
+      },
+      "new_load_compression": {
+        "plate_load_n": 1.6,
+        "reference_mm": 0.7602949879491763,
+        "predicted_mm": 0.8912299725607532,
+        "error_mm": 0.13093498461157693
+      }
+    }
+  }
+}

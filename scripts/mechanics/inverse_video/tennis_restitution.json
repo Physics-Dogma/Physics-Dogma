@@ -1,0 +1,379 @@
+{
+  "data": {
+    "source_recording": "experiments/Tennis_ball_drop.mp4",
+    "metric_archive": "paper/figures/validation_metric_data.npz",
+    "projection_manifest": "paper/figures/validation_metric_manifest.json",
+    "time_origin": "published first touch; subsequent event times never realigned",
+    "height_origin": "published contact row from the quadratic fit to first-arc pixels only",
+    "primary_mm_per_px": 2.1265139524854932,
+    "paper_mm_per_px": 2.115343130038911,
+    "primary_scale_frames": [
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327
+    ],
+    "split": "frames 313-331 calibrate constant cap; frames 334-343 are the second-arc holdout. Diagnostic adds 334-338 for second cap and holds out 339-343."
+  },
+  "forward": {
+    "source": "examples/a_tennis_ball/dynamic_drop.py:TennisHoldSim and ball_linear.py:BallDynamic",
+    "ball_dof": 46,
+    "description": "Original coupled Panda / 40 POD modes and six rigid ball DOF, 1-ms control step, fixed material, beta and pressure.",
+    "derivative": "Active separation cap makes dv_out/de = v_in; after the cap the exact free-flight displacement tangent is v_in times elapsed time. Only each arc's own coefficient is differentiated, conditional on the incident state.",
+    "original_figure_max_abs_replay_difference_mm": 1.4779288903810084e-12
+  },
+  "measured_contact_intervals_s": [
+    0.844,
+    0.5439999999999999
+  ],
+  "measured_sampled_peaks_mm": [
+    860.1405623474806,
+    350.8689572872512
+  ],
+  "nominal": {
+    "caps": [
+      0.7,
+      0.7
+    ],
+    "rmse_mm": {
+      "arc1": 15.040881576003907,
+      "arc2": 83.77217530664544,
+      "arc2_first5": 41.554151457088835,
+      "arc2_last5": 110.94506391857185,
+      "all": 50.67683542400449
+    },
+    "contact_intervals_s": [
+      0.84999999999995,
+      0.5939999999999345
+    ],
+    "apex_mm": [
+      876.3069857118544,
+      424.3768771216715
+    ],
+    "incoming_speeds_m_s": [
+      5.928039406110951,
+      4.1369916657236026
+    ]
+  },
+  "arc1_fit": {
+    "caps": [
+      0.695180749576463,
+      0.695180749576463
+    ],
+    "rmse_mm": {
+      "arc1": 5.162405895273689,
+      "arc2": 73.95655700839028,
+      "arc2_first5": 41.39035562335917,
+      "arc2_last5": 96.05198129368505,
+      "all": 43.629348514928765
+    },
+    "contact_intervals_s": [
+      0.8449999999999506,
+      0.5879999999999351
+    ],
+    "apex_mm": [
+      864.274465170698,
+      417.4371542983619
+    ],
+    "incoming_speeds_m_s": [
+      5.928039406110951,
+      4.116527122137283
+    ]
+  },
+  "two_impact_diagnostic": {
+    "caps": [
+      0.695180749576463,
+      0.642091121694239
+    ],
+    "rmse_mm": {
+      "arc1": 5.162405895273689,
+      "arc2": 8.941151447833718,
+      "arc2_first5": 5.608399521745939,
+      "arc2_last5": 11.332882829654505,
+      "all": 6.710260157489564
+    },
+    "contact_intervals_s": [
+      0.8449999999999506,
+      0.54399999999994
+    ],
+    "apex_mm": [
+      864.274465170698,
+      356.20734620513093
+    ],
+    "incoming_speeds_m_s": [
+      5.928039406110951,
+      4.116527122137283
+    ]
+  },
+  "first_arc_scale_sensitivity": {
+    "scale_endpoints_mm_per_px": [
+      1.947263450360746,
+      2.3130137744816897
+    ],
+    "e1_endpoints": [
+      0.6801662915838003,
+      0.7108024282318022
+    ],
+    "method": "Cross the paper's 65.4-68.6 mm diameter range with extrema of first-arc-only median outline minor axes at saturation thresholds 40, 60 and 80. One-at-a-time change in the fixed camera scale, not a confidence interval."
+  },
+  "published_scale_sensitivity": {
+    "description": "Paper camera scale uses outlines in both arcs; only first-arc heights enter this fit.",
+    "nominal": {
+      "rmse_mm": {
+        "arc1": 17.69005904200004,
+        "arc2": 85.0002225492174,
+        "arc2_first5": 43.00058538449031,
+        "arc2_last5": 112.25428866383739,
+        "all": 51.92707217768355
+      },
+      "contact_intervals_s": [
+        0.84999999999995,
+        0.5939999999999345
+      ],
+      "apex_mm": [
+        876.3069857118544,
+        424.3768771216715
+      ],
+      "incoming_speeds_m_s": [
+        5.928039406110951,
+        4.1369916657236026
+      ]
+    },
+    "arc1_fit": {
+      "caps": [
+        0.6942450543210547,
+        0.6942450543210547
+      ],
+      "rmse_mm": {
+        "arc1": 5.323328602344115,
+        "arc2": 67.27172983384075,
+        "arc2_first5": 38.86694793818466,
+        "arc2_last5": 86.83508293106516,
+        "all": 39.737620093053124
+      },
+      "contact_intervals_s": [
+        0.8429999999999508,
+        0.5839999999999356
+      ],
+      "apex_mm": [
+        861.948074027765,
+        410.1997147505941
+      ],
+      "incoming_speeds_m_s": [
+        5.928039406110951,
+        4.102460660488664
+      ]
+    }
+  },
+  "tangent_checks": [
+    {
+      "coefficient_step": 0.0001,
+      "sample_count": 19,
+      "relative_l2_error": 4.675710435583874e-10,
+      "max_abs_error_mm_per_unit_e": 2.7674359444063157e-06
+    },
+    {
+      "coefficient_step": 0.0001,
+      "sample_count": 10,
+      "relative_l2_error": 2.748011837071519e-10,
+      "max_abs_error_mm_per_unit_e": 6.290156306931749e-07
+    }
+  ],
+  "observation_series": {
+    "frames": [
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343
+    ],
+    "seconds": [
+      0.073333333,
+      0.106666667,
+      0.14,
+      0.206666667,
+      0.24,
+      0.273333333,
+      0.306666667,
+      0.373333333,
+      0.406666667,
+      0.44,
+      0.473333333,
+      0.54,
+      0.573333333,
+      0.606666667,
+      0.64,
+      0.706666667,
+      0.74,
+      0.773333333,
+      0.806666667,
+      0.94,
+      0.973333333,
+      1.04,
+      1.073333333,
+      1.106666667,
+      1.14,
+      1.206666667,
+      1.24,
+      1.273333333,
+      1.306666667
+    ],
+    "primary_observed_mm": [
+      268.703282,
+      379.231172,
+      477.318426,
+      639.91852,
+      704.138421,
+      756.950177,
+      798.350631,
+      849.743264,
+      860.140562,
+      859.34561,
+      847.806031,
+      795.02644,
+      751.466715,
+      697.748203,
+      633.492192,
+      470.957701,
+      375.391563,
+      268.988936,
+      153.830193,
+      209.125676,
+      259.663479,
+      325.876856,
+      344.108539,
+      350.868957,
+      348.437874,
+      308.6807,
+      271.678097,
+      224.935287,
+      169.053663
+    ],
+    "nominal_predicted_mm": [
+      262.498079,
+      372.706602,
+      472.018302,
+      637.954503,
+      704.57737,
+      760.305049,
+      805.135905,
+      862.108784,
+      874.250807,
+      875.496007,
+      865.846019,
+      813.855575,
+      771.516754,
+      718.28111,
+      654.148643,
+      493.196511,
+      396.375212,
+      288.658724,
+      170.045413,
+      209.580397,
+      272.550212,
+      365.799373,
+      396.080355,
+      415.464514,
+      423.95185,
+      408.239323,
+      384.037826,
+      348.941141,
+      302.947633
+    ],
+    "arc1_fit_predicted_mm": [
+      260.531599,
+      369.787832,
+      468.147242,
+      632.178863,
+      697.84944,
+      752.624828,
+      796.503394,
+      851.571693,
+      862.761425,
+      863.054335,
+      852.452057,
+      798.557033,
+      755.265921,
+      701.077987,
+      635.99323,
+      473.136518,
+      375.362928,
+      266.69415,
+      147.128549,
+      219.701105,
+      279.897686,
+      367.600381,
+      395.108129,
+      411.719054,
+      417.433157,
+      396.174163,
+      369.199433,
+      331.329514,
+      282.562773
+    ],
+    "diagnostic_predicted_mm": [
+      260.531599,
+      369.787832,
+      468.147242,
+      632.178863,
+      697.84944,
+      752.624828,
+      796.503394,
+      851.571693,
+      862.761425,
+      863.054335,
+      852.452057,
+      798.557033,
+      755.265921,
+      701.077987,
+      635.99323,
+      473.136518,
+      375.362928,
+      266.69415,
+      147.128549,
+      199.922792,
+      252.834543,
+      325.967579,
+      346.190497,
+      355.516592,
+      353.945865,
+      318.117212,
+      283.857652,
+      238.702903,
+      182.651332
+    ]
+  },
+  "interpretation": "Effective rebound coefficient conditional on the simulated incident speed, gravity, camera and release settings. This single recording supplies neither independent compression/contact-force data nor a second drop. It cannot separate elastic modulus, gas pressure and material damping from contact losses, or establish a speed-dependent law."
+}
