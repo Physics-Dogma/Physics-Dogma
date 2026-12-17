@@ -9,7 +9,7 @@ Physics
   = local z), the shell bounces on a rigid plane, the outgoing velocity and spin are rotated back and the paddle point's velocity added. The paddle
   is rigid, flat, of infinite mass (it is moved by the position-controlled arm; the Panda's effective mass at the hand is three orders of magnitude
   above 2.7 g); its rotation during the 0.6 ms contact is neglected (below 1 mrad) as is gravity during the contact. Coulomb friction ``mu``
-  (0.25, ESTIMATE for a hard blade without rubber). The paddle is a hard flat blade: no rubber model, no restitution coefficient anywhere.
+  (0.25, ESTIMATE for a hard blade without rubber). The paddle is a hard flat blade: the shell solve determines rebound without a prescribed restitution coefficient.
 * The Panda is kinematic here: perfect tracking of the planned joint trajectories (quintic in joint space between impacts). The dynamic
   arm (torque-controlled Featherstone Panda, the paddle as a payload of the hand, the impact impulses applied back to the hand; in orbit a
   free-floating base) is :mod:`src.grasp.space_pingpong_dynamic`, on the same controller.
@@ -23,8 +23,8 @@ Controller (uses the measured ball state, a model of the flight, and estimates l
 * Wanted outgoing velocity v_out: the vertical part for the target apex (rise ``apex`` of the ball centre above the impact; with drag found
   by a 1-D shooting on the vertical flight) times a feedback gain learnt from the measured apexes; the horizontal part returns the ball to the
   home point over the predicted airtime. In orbit (no apex) the outgoing speed is sqrt(2 g_Earth apex) towards the wall at the apex height.
-* The controller chooses the paddle normal along v_out - v_in and solves for the blade speed that produces
-  the desired normal velocity in the shell FEM. Predicted wall rebounds use the same shell solve.
+* The controller chooses the paddle normal along v_out - v_in and computes blade speed from the last measured paddle restitution.
+  In orbit it predicts wall rebounds using a separate estimate from the last wall impact.
 
 
 Limits (2026-11-15 l). The segment to the next impact and the stop segment after it are checked against the joint position, speed,
@@ -45,7 +45,6 @@ import time
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.optimize import brentq
 
 from ..robot import floating_base_native as _fbn
 from ..robot.panda import Q_READY, PandaArm
@@ -89,7 +88,7 @@ class Settings:
     h: float = 1.0e-3                     # flight step [s]
     shell_threads: int = 4
     fps: float = 60.0                     # saved states per second
-    e_guess: float = 0.90             # legacy input; impact ratios are output diagnostics
+    e_guess: float = 0.90             # initial controller estimate until the first impact on each surface
     magnus: bool = True
     release_speed: float = 1.2            # orbit: the ball is pushed off the wall at this speed (first impact after 0.25 s, as the Earth drop)
     ramp: float = 1.4                     # orbit: the outgoing speed is raised by at most this factor per hit, up to sqrt(2 g_Earth apex)
@@ -286,7 +285,7 @@ class SpacePingPong:
         else:                                                          # released at rest at the apex height
             self.x, self.v = x0, np.zeros(3)
         self.omega = np.zeros(3)
-        self.e_est, self.e_wall = 0., 0.
+        self.e_est, self.e_wall = s.e_guess, s.e_guess
         self.kz = 1.0
         self.impacts: list[Impact] = []
         self.apexes: list[tuple] = []
@@ -327,21 +326,16 @@ class SpacePingPong:
                 return top, t + f * h
             x, v, t = x1, v1, t + h
 
-    def _predicted_bounce(self, v, omega, normal, surface_speed=0.):
-        frame = contact_frame(normal, v)
-        surface = surface_speed * normal
-        rec = self.shell.bounce(frame.T @ (v - surface), omega=frame.T @ omega)
-        return frame @ rec["v_out"] + surface, frame @ rec["omega_out"]
-
     def predict(self, t0, x, v, omega, h=2.0e-3, z_hit=None):
         """Predicted next paddle impact (time, ball centre, velocity) with the controller's model; in orbit through a wall bounce with the
-        shell impact solve. ``z_hit``: height of the ball centre at the hit (default the nominal ``z_c``)."""
+        estimated wall restitution. ``z_hit``: height of the ball centre at the hit (default the nominal ``z_c``)."""
         z_c = self.z_c if z_hit is None else z_hit
         t = t0
         while t < t0 + 5.0:
             x1, v1 = self.pred.rk4(x, v, omega, h)
             if self.z_wall is not None and x1[2] + self.R >= self.z_wall and v1[2] > 0:
-                v1, omega = self._predicted_bounce(v1, omega, np.array([0., 0., -1.]))
+                v1 = v1.copy()
+                v1[2] = -self.e_wall * v1[2]
             if v1[2] < 0 and x1[2] <= z_c:
                 f = (x[2] - z_c) / (x[2] - x1[2])
                 return t + f * h, x + f * (x1 - x), v + f * (v1 - v)
@@ -356,18 +350,16 @@ class SpacePingPong:
         """Outgoing velocity, paddle normal and speed of a hit at (ti, xi) with incoming vin (the laws of the module docstring);
         ``vz_scale`` in [0, 1]: orbit, the outgoing v_z between its nominal value (1) and |v_z,in| (0); -1: orbit, a passive block (the
         paddle at rest at the hit, the ball returns with the restitution of the impact)."""
-        passive = self.env.wall and vz_scale < 0.
+        if self.env.wall and vz_scale < 0.0:
+            vz = self.e_est * abs(float(vin[2]))
+            T = self.s.apex / vz * (1.0 + 1.0 / self.e_wall)
+            vout = np.array([(self.home[0] - xi[0]) / T, (self.home[1] - xi[1]) / T, vz])
+            n = vout - vin
+            return vout, n / np.linalg.norm(n), 0.0
         if self.env.wall:
-            up = np.array([0., 0., 1.])
-            if passive:
-                rebound, _ = self._predicted_bounce(vin, self.omega, up)
-                vz = rebound[2]
-            else:
-                vz = min(self.v0, self.s.ramp * abs(float(vin[2])))
-                if vz > abs(vin[2]):
-                    vz = abs(vin[2]) + vz_scale * (vz - abs(vin[2]))
-            wall_out, _ = self._predicted_bounce(vz * up, self.omega, -up)
-            T = self.s.apex * (1. / vz + 1. / abs(wall_out[2]))
+            vz = min(self.v0, self.s.ramp * abs(float(vin[2])))
+            vz = abs(float(vin[2])) + vz_scale * (vz - abs(float(vin[2]))) if vz > abs(float(vin[2])) else vz
+            T = self.s.apex / vz * (1.0 + 1.0 / self.e_wall)
         else:
             if getattr(self, "_shoot", None) is None:             # depends only on the target apex: computed once (same value every bounce)
                 self._shoot = self._vertical_shoot(self.s.apex)
@@ -376,15 +368,8 @@ class SpacePingPong:
         vout = np.array([(self.home[0] - xi[0]) / T, (self.home[1] - xi[1]) / T, vz])
         n = vout - vin
         n /= np.linalg.norm(n)
-        if passive:
-            return vout, n, 0.
-        incoming, target = float(vin @ n), float(vout @ n)
-        def error(speed):
-            if speed == incoming:
-                return incoming - target
-            predicted, _ = self._predicted_bounce(vin, self.omega, n, speed)
-            return float(predicted @ n) - target
-        un = brentq(error, incoming, target, xtol=2e-4)
+        e = self.e_est
+        un = (vout @ n + e * (vin @ n)) / (1.0 + e)
         return vout, n, float(un)
 
     def _paddle_joints(self, t_now, ti, p, n, un):

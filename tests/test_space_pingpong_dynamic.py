@@ -80,10 +80,23 @@ def test_dynamic_earth_short_run_tracks_and_hits():
 
 
 @pytest.mark.slow
-def test_dynamic_orbit_impulse_balance_on_the_free_base():
+def test_dynamic_orbit_impulse_balance_on_the_free_base(monkeypatch):
+    from src.grasp.shell_ball import ShellBall
+
+    # Each physical impact gets one FEM solve. Planning must not add trial impacts.
+    bounce = ShellBall.bounce
+    calls = 0
+
+    def counted_bounce(self, *args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return bounce(self, *args, **kwargs)
+
+    monkeypatch.setattr(ShellBall, "bounce", counted_bounce)
     sim = DynamicSpacePingPong(Settings(env="orbit", sigma_y_cal=CAL["sigma_y_Pa"], t_end=0.8), DynamicSettings(fb_integrator="rk4"))
     while sim.t < 0.8 and sim.failed is None:
         sim.step(1 / 60)
+    assert calls == len(sim.impacts) > 0
     h = [x for x in sim.hit_log if "dL_robot" in x]
     assert h
     for x in h:                                                 # the robot's momentum change equals minus the ball's (and its moment)
