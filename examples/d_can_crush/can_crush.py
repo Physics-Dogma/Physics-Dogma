@@ -76,7 +76,7 @@ DEFAULTS = dict(
     gain=0.05,                      # force error (fraction of the limit) that gives full speed
     hold_ms=1.5,                    # hold at the limit before the phase ends [ms of shell time]
     settle_ms=2.0,                  # rest after the unloading [ms]
-    mu_hand=0.0, mu_table=0.0, mu_self=0.0,  # unilateral, frictionless contact
+    mu_hand=0.5, mu_table=0.3, mu_self=0.2,
     gap=1.0 * MM,                   # gap between the hand and the shell at the start of a contact phase
     snap_us=40.0,                   # snapshot every this many us of shell time
     max_travel_mm=30.0,
