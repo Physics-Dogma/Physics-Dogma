@@ -119,8 +119,8 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         readme="examples/b_bluevua/README.md",
         results_dirs=("examples/b_bluevua/results",),
         params=(
-            ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "taichi", "cpu", "warp"),
-                      help="LBM compute backend. Use 'auto' or 'taichi' on AMD Vulkan GPUs."),
+            ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "cpu", "warp"),
+                      help="LBM compute backend. 'auto' picks Warp on NVIDIA or C++ ('cpu') on AMD (Taichi LBM lacks ports)."),
             ParamSpec("--t-max", "Max sim time (s)", "float", 60.0, min_value=0.1, max_value=600.0, step=1.0),
             ParamSpec("--dx", "Carafe lattice spacing (m)", "float", 0.005, min_value=0.001, max_value=0.02, step=0.001),
             ParamSpec("--fps", "Control steps / s", "float", 24.0, min_value=1.0, max_value=120.0, step=1.0),
@@ -129,7 +129,7 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
             ParamSpec("--video", "Render MP4 videos", "bool", False),
             ParamSpec("--out", "Custom output directory", "text", ""),
         ),
-        hardware_note="Runs via Taichi (Vulkan GPU) on AMD systems when C++/Warp backends are unavailable.",
+        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs and C++ (`cpu`) on AMD/non-CUDA systems (Taichi LBM has no ports).",
     ),
     ExampleSpec(
         id="c_beer_pong",
@@ -146,16 +146,16 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         params=(
             ParamSpec("--backend", "LBM backend", "select", "auto", choices=("auto", "taichi", "cpu", "warp")),
             ParamSpec("--ball-model", "Ball model", "select", "shell", choices=("shell", "rom")),
-            ParamSpec("--shell-backend", "Shell FEM backend", "select", "python",
-                      choices=("cpp", "warp", "python"), omit_if_default=False,
-                      help="Script default is 'cpp'; 'python' works without building native C++ modules."),
+            ParamSpec("--shell-backend", "Shell FEM backend", "select", "cpp",
+                      choices=("cpp", "warp", "python"), omit_if_default=True,
+                      help="Engine for the deformable shell ball ('cpp' uses the built native module)."),
             ParamSpec("--coupling", "Fluid-ball coupling", "select", "hydro", choices=("hydro", "lbm")),
             ParamSpec("--n-float", "Already floating balls", "int", 0, min_value=0, max_value=10, step=1),
             ParamSpec("--fast", "Fast mode", "bool", False),
             ParamSpec("--video", "Render MP4 videos", "bool", False),
             ParamSpec("--out", "Custom output directory", "text", ""),
         ),
-        hardware_note="Shell FEM defaults to 'python' here until C++ native modules are built; LBM uses Taichi Vulkan on AMD.",
+        hardware_note="Shell FEM uses the built C++ native module; LBM uses Taichi Vulkan on AMD (or C++ with `--backend cpu`).",
     ),
     ExampleSpec(
         id="d_can_crush",
@@ -172,12 +172,14 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         params=(
             ParamSpec("--scenario", "Scenario", "select", "upright",
                       choices=("upright", "dent", "side", "dent_poke")),
-            ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "taichi", "cpu", "warp")),
+            ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "cpu", "warp"),
+                      help="Shell backend: 'auto' picks Warp on NVIDIA or C++ ('cpu') on AMD."),
             ParamSpec("--fast", "Fast mode", "bool", False),
             ParamSpec("--fast-dent", "Fast GPU dent diagnostics (Warp only)", "bool", False),
             ParamSpec("--video", "Render MP4 videos", "bool", False),
             ParamSpec("--out", "Custom output directory", "text", ""),
         ),
+        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs and C++ (`cpu`) on AMD/non-CUDA systems (no Taichi shell engine).",
     ),
     ExampleSpec(
         id="e_sandwich_beam",
@@ -229,7 +231,8 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         readme=None,
         results_dirs=("results/studies/torricelli",),
         params=(
-            ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "taichi", "cpu", "warp")),
+            ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "cpu", "warp"),
+                      help="Shell backend: 'auto' picks Warp on NVIDIA or C++ ('cpu') on AMD."),
             ParamSpec("--t-max", "Max sim time (s)", "float", 2.0, min_value=0.1, max_value=30.0, step=0.25),
             ParamSpec("--plot-only", "Plot only (reuse saved data)", "bool", False),
             ParamSpec("--force", "Force recompute", "bool", False),
@@ -560,13 +563,14 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         params=(
             ParamSpec("--scene", "Scene", "select", "pour", choices=("pour", "grab")),
             ParamSpec("--material", "Material", "select", "sand", choices=("sand", "gravel")),
-            ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "taichi", "cpu", "warp")),
+            ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "cpu", "warp"),
+                      help="Shell backend: 'auto' picks Warp on NVIDIA or C++ ('cpu') on AMD."),
             ParamSpec("--t-max", "Max sim time (s)", "float", 60.0, min_value=0.1, max_value=300.0, step=1.0),
             ParamSpec("--fast", "Fast mode", "bool", False),
             ParamSpec("--video", "Render MP4 videos", "bool", False),
             ParamSpec("--out", "Custom output directory", "text", ""),
         ),
-        hardware_note="Runs via Taichi (Vulkan GPU) on AMD systems when C++/Warp backends are unavailable.",
+        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs and C++ (`cpu`) on AMD/non-CUDA systems (Taichi LBM has no ports).",
     ),
 )
 

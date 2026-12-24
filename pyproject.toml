@@ -21,7 +21,7 @@ dependencies = [
     "pyyaml",
     "matplotlib",
     "pillow",
-    "opencv-python-headless",  # image/section rendering in close-up and video scripts
+    "opencv-python",          # image/section rendering and live OpenCV windows
 ]
 
 [project.optional-dependencies]
