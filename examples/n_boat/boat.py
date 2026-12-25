@@ -36,10 +36,8 @@ sys.path.insert(0, str(HERE.parents[1]))
 from src.marine import waves  # noqa: E402
 from src.marine.coupling import FloatingBody  # noqa: E402
 from src.marine.hull import Wigley  # noqa: E402
-from src.marine.lbm_tools import CellOps, HeightField, WallPressure  # noqa: E402
 from src.marine.propulsion import ActuatorDisk, Rudder  # noqa: E402
 from src.marine.rigid import RigidBody, rotvec  # noqa: E402
-from src.marine.tank import TankSettings, WaveTank  # noqa: E402
 
 RHO, G = 1000.0, 9.81
 OUT = HERE / "results"
@@ -116,6 +114,9 @@ class SailSim:
         om = math.sqrt(G * k * math.tanh(k * s.depth))
         self.k, self.omega = k, om
         c_rel = om / k + s.speed
+        from src.marine.lbm_tools import CellOps, HeightField, WallPressure  # noqa: PLC0415
+        from src.marine.tank import TankSettings, WaveTank  # noqa: PLC0415
+
         ts = TankSettings(depth=s.depth, length=s.length, air=s.air, width=s.width, dx=s.dx, period=2 * math.pi / om,
                           height=2 * s.amplitude, c_lat=s.c_lat * (om / k) / c_rel, zone=1.6 * lam, zone_gamma=math.pi * om,
                           piston_x=0.15, smagorinsky=s.smagorinsky, zone_side=s.side_zone, init_wave=True)

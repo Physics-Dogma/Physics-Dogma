@@ -95,9 +95,12 @@ class StateRecorder:
                 "lbm_on_from": sim.t_lbm_on, **(extra_meta or {})}
         if rec is not None and "snapshots" in rec:
             sh = sim.shell
+            omega_in = float(rec["omega_in_y"]) if "omega_in_y" in rec else (
+                float(rec["omega_in"][1]) if np.ndim(rec["omega_in"]) > 0 else float(rec["omega_in"])
+            )
             static.update(snaps=np.asarray(rec["snapshots"], np.float32), snap_t=np.asarray(rec["times"], np.float64), X0=sh.X0, Q=sh.Q)
             meta["bounce"] = {"t": float(rec.get("t", 0.0)), "t_first_contact": float(rec["t_first_contact"]), "c0": [float(x) for x in rec["c0"]],
-                              "v_in": [float(x) for x in rec["v_in"]], "v_out": [float(x) for x in rec["v_out"]], "omega_in": float(rec["omega_in"]),
+                              "v_in": [float(x) for x in rec["v_in"]], "v_out": [float(x) for x in rec["v_out"]], "omega_in": omega_in,
                               "omega_out": float(rec["omega_out"][1]), "thickness": float(sh.thickness), "e": float(rec["e"]),
                               "strain_max": float(rec["strain_max"])}
         idx = vp.save_states(run_dir / "states", {"balls": np.stack(self.balls), "fill": np.stack(self.fill), "solid": np.stack(self.solid), "drops": np.stack(self.drops)},

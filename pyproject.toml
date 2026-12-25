@@ -21,6 +21,7 @@ dependencies = [
     "pyyaml",
     "matplotlib",
     "pillow",
+    "opencv-python",          # image/section rendering and live OpenCV windows
 ]
 
 [project.optional-dependencies]
@@ -35,6 +36,8 @@ gpu = ["warp-lang>=1.8"]
 # flight physics of the PX4 vehicles (src/aero): Collada / STL meshes; NeuralFoil only to rebuild the propeller
 # section polars (data/propellers/polars are stored)
 aero = ["trimesh>=4", "pycollada>=0.8", "neuralfoil>=0.3"]
+# Streamlit web GUI (streamlit run streamlit_app.py)
+gui = ["streamlit>=1.38"]
 
 [tool.setuptools.packages.find]
 where = ["."]

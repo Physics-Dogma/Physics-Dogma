@@ -1141,7 +1141,12 @@ def main(argv=None):
         o["chunk"] = int(round(o["chunk"]))
         if abs(o["chunk"] - DEFAULTS["chunk"] * k) > 1e-9 * max(1.0, o["chunk"]):
             print(f"[can_crush] note: control chunk rounded to {o['chunk']} steps ({DEFAULTS['chunk'] * k:g} exact)", flush=True)
-    be = {None: "warp", "auto": "warp", "warp": "warp", "cpu": "cpp"}.get(a.backend)
+    if a.backend in (None, "auto"):
+        from src.shell.simulation import select_backend
+
+        be = select_backend("auto")
+    else:
+        be = {"warp": "warp", "cpu": "cpp"}.get(a.backend)
     if a.rom:
         be = "rom"
         o["rom_file"], o["rom_dt"] = a.rom, a.rom_dt
