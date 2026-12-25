@@ -37,3 +37,22 @@ Launch an interactive web GUI covering all examples (configuration, live run log
 pip install -e ".[gui]"        # or: pip install -e ".[gpu,gui]"
 streamlit run streamlit_app.py
 ```
+
+## Docker
+
+Run `./docker-start.sh` to build the image if needed (with all dependencies including GUI and C++ native modules), enable the NVIDIA GPU automatically when available, and launch the Streamlit GUI at `http://localhost:8501`:
+
+```sh
+./docker-start.sh
+./docker-start.sh python examples/a_tennis_ball/tennis_ball.py --help
+./docker-start.sh env OMP_NUM_THREADS=1 python examples/q_sports_ball_rom/verify.py
+./docker-start.sh bash
+```
+
+To rebuild the image after pulling changes:
+
+```sh
+docker build -t physics-dogma:latest .
+```
+
+CPU mode works out of the box with no extra setup. To use an NVIDIA GPU inside Docker (for Warp/Taichi GPU acceleration and hardware rendering), install the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) on the host and restart Docker—`./docker-start.sh` will then use the GPU automatically.
