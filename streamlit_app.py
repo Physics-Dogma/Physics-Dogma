@@ -111,8 +111,10 @@ def _render_sidebar(env: EnvInfo) -> ExampleSpec:
         st.markdown(f"- **OpenGL / EGL**: {'✅ Available' if env.gl_available else '❌ Unavailable'}")
         if env.gl_renderer:
             st.caption(env.gl_renderer)
-        st.markdown(f"- **Taichi GPU**: {'✅ Available (Vulkan/GPU)' if env.taichi_gpu_available else '❌ Unavailable'}")
-        st.markdown(f"- **NVIDIA Warp (CUDA)**: {'✅ Available' if env.warp_available else '❌ Not installed'}")
+        st.markdown(f"- **Taichi GPU**: {'✅ Available' if env.taichi_gpu_available else '❌ Unavailable'}")
+        st.markdown(f"- **NVIDIA Warp (CUDA)**: {'✅ Available' if env.warp_available else '❌ Unavailable'}")
+        if env.warp_status:
+            st.caption(env.warp_status)
         st.markdown(f"- **C++ Native (MPM/LBM)**: {'✅ Built' if env.cpu_native_available else '⚠️ Not built'}")
         st.markdown(f"- **FFmpeg**: {'✅ Available' if env.ffmpeg_available else '❌ Missing'}")
 
@@ -274,7 +276,8 @@ def _render_run_tab(ex: ExampleSpec, env: EnvInfo) -> None:
         )
 
     if blocked_by_cuda:
-        st.warning("Run is disabled because this example requires NVIDIA Warp / CUDA.")
+        detail = f" ({env.warp_status})" if env.warp_status else ""
+        st.warning(f"Run is disabled because this example requires NVIDIA Warp / CUDA{detail}.")
     elif something_running and active_run is not None:
         st.info(f"Another run is currently active: **{active_run.label}**. Stop it or wait for it to finish.")
 
@@ -443,8 +446,10 @@ def _render_catalog_tab(env: EnvInfo) -> None:
     for ex in get_examples():
         if ex.requires_cuda_warp and not env.warp_available:
             hw = "Requires NVIDIA Warp/CUDA"
+        elif ex.requires_cuda_warp:
+            hw = "Ready (CUDA/Warp)"
         elif ex.hardware_note:
-            hw = "Ready (AMD/CPU notes)"
+            hw = "Ready (backend notes)"
         else:
             hw = "Ready"
         n_bundles = len(discover_results(ex, REPO_ROOT))
@@ -496,7 +501,10 @@ def main() -> None:
 
     if ex.hardware_note:
         if ex.requires_cuda_warp and not env.warp_available:
-            st.warning(ex.hardware_note)
+            msg = f"{ex.hardware_note} ({env.warp_status})" if env.warp_status else ex.hardware_note
+            st.warning(msg)
+        elif ex.requires_cuda_warp and env.warp_status:
+            st.info(f"{ex.hardware_note} Detected: `{env.warp_status}`.")
         else:
             st.info(ex.hardware_note)
 

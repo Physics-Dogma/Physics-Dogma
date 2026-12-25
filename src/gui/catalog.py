@@ -120,7 +120,7 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         results_dirs=("examples/b_bluevua/results",),
         params=(
             ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "cpu", "warp"),
-                      help="LBM compute backend. 'auto' picks Warp on NVIDIA or C++ ('cpu') on AMD (Taichi LBM lacks ports)."),
+                      help="LBM compute backend. 'auto' picks Warp on NVIDIA CUDA GPUs or C++ ('cpu') on non-CUDA systems (Taichi LBM lacks ports)."),
             ParamSpec("--t-max", "Max sim time (s)", "float", 60.0, min_value=0.1, max_value=600.0, step=1.0),
             ParamSpec("--dx", "Carafe lattice spacing (m)", "float", 0.005, min_value=0.001, max_value=0.02, step=0.001),
             ParamSpec("--fps", "Control steps / s", "float", 24.0, min_value=1.0, max_value=120.0, step=1.0),
@@ -129,7 +129,7 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
             ParamSpec("--video", "Render MP4 videos", "bool", False),
             ParamSpec("--out", "Custom output directory", "text", ""),
         ),
-        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs and C++ (`cpu`) on AMD/non-CUDA systems (Taichi LBM has no ports).",
+        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs and C++ (`cpu`) on non-CUDA systems (Taichi LBM has no ports).",
     ),
     ExampleSpec(
         id="c_beer_pong",
@@ -155,7 +155,7 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
             ParamSpec("--video", "Render MP4 videos", "bool", False),
             ParamSpec("--out", "Custom output directory", "text", ""),
         ),
-        hardware_note="Shell FEM uses the built C++ native module; LBM uses Taichi Vulkan on AMD (or C++ with `--backend cpu`).",
+        hardware_note="Shell FEM defaults to the C++ native module; LBM `auto` picks Warp on NVIDIA CUDA GPUs, Taichi on other GPUs, or C++ (`cpu`).",
     ),
     ExampleSpec(
         id="d_can_crush",
@@ -173,13 +173,13 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
             ParamSpec("--scenario", "Scenario", "select", "upright",
                       choices=("upright", "dent", "side", "dent_poke")),
             ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "cpu", "warp"),
-                      help="Shell backend: 'auto' picks Warp on NVIDIA or C++ ('cpu') on AMD."),
+                      help="Shell backend: 'auto' picks Warp on NVIDIA CUDA GPUs or C++ ('cpu') on non-CUDA systems."),
             ParamSpec("--fast", "Fast mode", "bool", False),
             ParamSpec("--fast-dent", "Fast GPU dent diagnostics (Warp only)", "bool", False),
             ParamSpec("--video", "Render MP4 videos", "bool", False),
             ParamSpec("--out", "Custom output directory", "text", ""),
         ),
-        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs and C++ (`cpu`) on AMD/non-CUDA systems (no Taichi shell engine).",
+        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs and C++ (`cpu`) on non-CUDA systems (no Taichi shell engine).",
     ),
     ExampleSpec(
         id="e_sandwich_beam",
@@ -232,7 +232,7 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         results_dirs=("results/studies/torricelli",),
         params=(
             ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "cpu", "warp"),
-                      help="Shell backend: 'auto' picks Warp on NVIDIA or C++ ('cpu') on AMD."),
+                      help="LBM backend: 'auto' picks Warp on NVIDIA CUDA GPUs or C++ ('cpu') on non-CUDA systems."),
             ParamSpec("--t-max", "Max sim time (s)", "float", 2.0, min_value=0.1, max_value=30.0, step=0.25),
             ParamSpec("--plot-only", "Plot only (reuse saved data)", "bool", False),
             ParamSpec("--force", "Force recompute", "bool", False),
@@ -329,9 +329,7 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         readme="examples/ssdem_hourglass/README.md",
         results_dirs=("examples/ssdem_hourglass/results",),
         requires_cuda_warp=True,
-        hardware_note=(
-            "Requires NVIDIA Warp with a CUDA GPU (`warp-lang` is not installed on this AMD/ROCm system)."
-        ),
+        hardware_note="Requires NVIDIA Warp (`warp-lang`) with a CUDA-capable NVIDIA GPU.",
         params=(
             ParamSpec("--particles", "Particles", "int", 3468, min_value=100, max_value=5000, step=100),
             ParamSpec("--substeps", "DEM substeps / 20 ms", "int", 140, min_value=20, max_value=400, step=10),
@@ -421,7 +419,7 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         readme="examples/n_boat/README.md",
         results_dirs=("examples/n_boat/results",),
         hardware_note=(
-            "Default reduced-model modes (`wamv` and `wigley` without `--full`) run on CPU/AMD without CUDA. "
+            "Default reduced-model modes (`wamv` and `wigley` without `--full`) run on CPU without CUDA. "
             "The `--full` LBM wave basin requires NVIDIA Warp/CUDA."
         ),
         params=(
@@ -535,7 +533,7 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
         ),
         params=(
             ParamSpec("--backend", "Backend", "select", "cpu", choices=("cpu", "cuda"),
-                      omit_if_default=False, help="Use 'cpu' on AMD/non-CUDA systems."),
+                      omit_if_default=False, help="Use 'cuda' on NVIDIA GPUs with nvcc, or 'cpu' on non-CUDA systems."),
             ParamSpec("--packing", "Packing", "select", "small_dense",
                       choices=("grid", "compact", "hcp", "fine", "small", "small_dense")),
             ParamSpec("--particles", "Particles", "int", 0, min_value=0, max_value=5000, step=50,
@@ -564,13 +562,13 @@ EXAMPLES: tuple[ExampleSpec, ...] = (
             ParamSpec("--scene", "Scene", "select", "pour", choices=("pour", "grab")),
             ParamSpec("--material", "Material", "select", "sand", choices=("sand", "gravel")),
             ParamSpec("--backend", "Backend", "select", "auto", choices=("auto", "cpu", "warp"),
-                      help="Shell backend: 'auto' picks Warp on NVIDIA or C++ ('cpu') on AMD."),
+                      help="MPM backend: 'auto' picks Warp on NVIDIA CUDA GPUs, Taichi on other GPUs, or C++ ('cpu')."),
             ParamSpec("--t-max", "Max sim time (s)", "float", 60.0, min_value=0.1, max_value=300.0, step=1.0),
             ParamSpec("--fast", "Fast mode", "bool", False),
             ParamSpec("--video", "Render MP4 videos", "bool", False),
             ParamSpec("--out", "Custom output directory", "text", ""),
         ),
-        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs and C++ (`cpu`) on AMD/non-CUDA systems (Taichi LBM has no ports).",
+        hardware_note="`auto` picks Warp on NVIDIA CUDA GPUs, Taichi on other GPUs, or C++ (`cpu`).",
     ),
 )
 

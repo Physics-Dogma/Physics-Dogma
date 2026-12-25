@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import os
 import shlex
 import shutil
@@ -30,6 +31,7 @@ class EnvInfo:
     warp_available: bool
     cpu_native_available: bool
     ffmpeg_available: bool
+    warp_status: str = ""
 
 
 def detect_environment() -> EnvInfo:
@@ -56,15 +58,22 @@ def detect_environment() -> EnvInfo:
 
     taichi_gpu = False
     warp_ok = False
+    warp_status = ""
     cpu_ok = False
     try:
-        from src.native import backends
+        from src.native import backends, warp_util
 
         warp_ok = bool(backends.warp_available())
+        if warp_ok:
+            warp_status = warp_util.device_label()
+        elif importlib.util.find_spec("warp") is None:
+            warp_status = 'warp-lang is not installed (run `pip install -e ".[gpu]"`)'
+        else:
+            warp_status = f"no CUDA device {warp_util.device_name()!r} available for Warp"
         cpu_ok = bool(backends.cpu_available())
         taichi_gpu = bool(backends.taichi_gpu_available())
-    except Exception:  # pragma: no cover - defensive probe
-        pass
+    except Exception as exc:  # pragma: no cover - defensive probe
+        warp_status = f"Probe error: {exc}"
 
     ffmpeg_ok = shutil.which("ffmpeg") is not None
 
@@ -77,6 +86,7 @@ def detect_environment() -> EnvInfo:
         warp_available=warp_ok,
         cpu_native_available=cpu_ok,
         ffmpeg_available=ffmpeg_ok,
+        warp_status=warp_status,
     )
 
 

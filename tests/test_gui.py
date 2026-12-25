@@ -158,15 +158,27 @@ def test_streamlit_apptest_loads_and_switches_examples():
     assert len(at.tabs) == 4
     assert "Tennis Ball Drop" in at.title[0].value
 
-    # Switch to a CUDA-only example and verify it renders cleanly with warning
+    # Switch to a CUDA-only example and verify it renders cleanly without hardcoded AMD/ROCm text
     ex_select = at.sidebar.selectbox[1]
     ex_select.select("j_ssdem_hourglass")
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     assert "Hourglass" in at.title[0].value
+    banner_texts = [el.value for el in (*at.info, *at.warning)]
+    assert banner_texts
+    assert all("AMD" not in text and "ROCm" not in text for text in banner_texts)
 
     # Switch to another example with variants (e_sandwich_beam)
     at.sidebar.selectbox[1].select("e_sandwich_beam")
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     assert "Sandwich Beam" in at.title[0].value
+
+
+def test_catalog_has_no_machine_specific_amd_rocm_messages():
+    for ex in get_examples():
+        assert "AMD" not in ex.hardware_note, f"Hardcoded AMD note in {ex.id}: {ex.hardware_note}"
+        assert "ROCm" not in ex.hardware_note, f"Hardcoded ROCm note in {ex.id}: {ex.hardware_note}"
+        for p in ex.params:
+            assert "AMD" not in p.help, f"Hardcoded AMD help in {ex.id}/{p.flag}: {p.help}"
+            assert "ROCm" not in p.help, f"Hardcoded ROCm help in {ex.id}/{p.flag}: {p.help}"
