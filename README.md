@@ -1,6 +1,6 @@
 # Physics Dogma simulator
 
-[Physics Dogma examples](examples/README.md) · [Join us on Discord](https://discord.gg/PJ8xyF3ABY)
+[Project Page](https://physics-dogma.github.io/) · [Paper](https://arxiv.org/abs/2612.23728) · [Physics Dogma examples](examples/README.md) · [Join us on Discord](https://discord.gg/PJ8xyF3ABY)
 
 The examples cover robot interaction with elastic and plastic solids, liquids, grains, cloth and hair, flight and marine dynamics. The five-ball experiment includes the recorded agent decisions and a verification script.
 
