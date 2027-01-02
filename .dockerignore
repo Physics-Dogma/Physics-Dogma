@@ -1,0 +1,29 @@
+# Version control and caches
+.git/
+.gitignore
+.pytest_cache/
+.ruff_cache/
+.taichi_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Local build trees and host-compiled native extensions
+build/
+cpp/build/
+cpp/*/build/
+*.so
+*.dll
+*.dylib
+
+# Private / heavy local artifacts
+paper/
+experiments/*.mp4
+results/studies/checkpoints/
+*.pt
+
+# Misc OS / editor / benchmark artifacts
+.DS_Store
+imgui.ini
+.benchmarks/

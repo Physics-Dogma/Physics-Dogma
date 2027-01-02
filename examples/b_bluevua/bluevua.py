@@ -51,8 +51,13 @@ BADGES = {"idle": (96, 106, 120), "approach": (47, 125, 225), "press": (232, 128
 
 
 def make_sim(args) -> PurifierSim:
+    backend = args.backend
+    if backend in (None, "auto"):
+        from src.native.backends import warp_available
+
+        backend = "warp" if warp_available() else "cpu"  # Taichi LBM does not support ports
     s = PurifierSettings(dx=args.dx, dx_tank=args.dx_tank, fps=args.fps, flow_lpm=args.flow, threads=args.threads or default_threads(),
-                         backend=args.backend, smagorinsky=args.smagorinsky)
+                         backend=backend, smagorinsky=args.smagorinsky)
     if getattr(args, "arm", "kinematic") == "dynamic":   # the dynamic arm presses the button (the water is the same)
         from src.grasp.purifier_dynamic import DynamicPurifierSim, PressSettings
 
